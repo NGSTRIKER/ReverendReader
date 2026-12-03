@@ -38,13 +38,11 @@ export function HeroSection({
 
   const isZh = languageEdition === "zh";
   const isAr = languageEdition === "ar";
-  const isArResumeValid = Boolean(continueChapter && continueChapter >= 406 && continueChapter <= 649);
 
-  const hasResume = isAr ? isArResumeValid : Boolean(continueChapter && continueChapter >= 1);
-  const startChapter = isAr ? 406 : 1;
+  const hasResume = Boolean(continueChapter && continueChapter >= 1);
   const primaryHref = hasResume
     ? `/read?c=${continueChapter}&edition=${languageEdition}`
-    : `/read?c=${startChapter}&edition=${languageEdition}`;
+    : `/read?c=1&edition=${languageEdition}`;
   const primaryLabel = hasResume
     ? isZh
       ? `继续阅读第 ${continueChapter} 节`
@@ -54,7 +52,7 @@ export function HeroSection({
     : isZh
       ? "开始阅读"
       : isAr
-        ? "ابدأ المجلد الثالث (الفصل 406)"
+        ? "ابدأ القراءة"
         : "Start Reading";
 
   return (
@@ -93,7 +91,7 @@ export function HeroSection({
                 {isZh
                   ? "共 2,334 节 · 无广告 · 纯净排版"
                   : isAr
-                    ? "المجلد الثالث · الفصول 406–649"
+                    ? "466 فصل عربي · بلا إعلانات"
                     : "2,334 chapters · Free & ad-free"}
               </span>
             </div>
@@ -110,7 +108,7 @@ export function HeroSection({
                   {isZh
                     ? "蛊真人 · 原版典藏"
                     : isAr
-                      ? "القس المجنون · الترجمة العربية (ج3)"
+                      ? "القس المجنون · الترجمة العربية"
                       : "GU ZHENREN · 蛊真人 · COMPLETE EDITION"}
                 </p>
               </div>
@@ -127,7 +125,7 @@ export function HeroSection({
                 {isZh
                   ? "五百年风云变幻归于尘土，方源借春秋蝉重生回十五岁少年之时，于残酷修真界中逆天而行，唯求永生。免费在线阅读《蛊真人》（Reverend Insanity / RI）全本 2,334 节。"
                   : isAr
-                    ? "تنهار خمسمائة عام من المخططات على جبل شيطان الجسد، ويعود فانغ يوان عبر غو زيز الربيع والخريف ليبدأ سعيه العنيد نحو الخلود. اقرأ الترجمة العربية النظيفة للمجلد الثالث (الفصول 406–649) من القس المجنون مجانًا وبلا إعلانات."
+                    ? "تنهار خمسمائة عام من المخططات على جبل الشيطان، ويعود فانغ يوان عبر زيز الربيع والخريف ليبدأ سعيه العنيد نحو الخلود. اقرأ الترجمة العربية المنقحة للقس المجنون (الفصول 1–213 و406–649 والنهاية) مجانًا وبلا إعلانات."
                     : "Five hundred years of schemes collapse at Demonic Mountain. Reborn into his fifteen-year-old body with the Spring Autumn Cicada, Fang Yuan walks an uncompromising path toward eternal life. Read all 2,334 chapters of Reverend Insanity (RI) online free."}
               </p>
 
@@ -195,10 +193,10 @@ export function HeroSection({
                     }`}
                   >
                     <span dir="rtl" lang="ar" className="block text-xs sm:text-sm font-medium text-ink">
-                      الترجمة العربية (ج3)
+                      الترجمة العربية
                     </span>
                     <span className="block text-[11px] text-muted mt-0.5 tabular-nums">
-                      Ch. 406–649 · Vol. 3 Arabic
+                      466 Ch. · Translated
                     </span>
                   </button>
                 </div>
@@ -240,12 +238,12 @@ export function HeroSection({
                     </span>
                   </a>
 
-                  {((isAr && isArResumeValid && continueChapter! > 406) || (!isAr && continueChapter && continueChapter > 1)) && (
+                  {Boolean(continueChapter && continueChapter > 1) && (
                     <Link
-                      href={`/read?c=${startChapter}&edition=${languageEdition}`}
+                      href={`/read?c=1&edition=${languageEdition}`}
                       className="inline-flex min-h-[44px] items-center px-1 text-xs text-muted hover:text-accent underline underline-offset-4 decoration-line-strong transition-colors whitespace-nowrap"
                     >
-                      {isZh ? "从第一节开始" : isAr ? "من الفصل 406" : "Chapter 1"}
+                      {isZh ? "从第一节开始" : isAr ? "من الفصل 1" : "Chapter 1"}
                     </Link>
                   )}
                 </div>

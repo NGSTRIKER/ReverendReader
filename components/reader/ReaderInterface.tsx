@@ -501,18 +501,16 @@ export function ReaderInterface({
   const prevChapterId = React.useMemo(() => {
     if (currentChapterIndex > 0) return chapters[currentChapterIndex - 1].id;
     if (chapters.length > 0 && currentChapterIndex === 0) return null;
-    if (edition === "ar") return currentChapterId > 406 ? currentChapterId - 1 : null;
     return currentChapterId > 1 ? currentChapterId - 1 : null;
-  }, [chapters, currentChapterIndex, currentChapterId, edition]);
+  }, [chapters, currentChapterIndex, currentChapterId]);
 
   const nextChapterId = React.useMemo(() => {
     if (currentChapterIndex >= 0 && currentChapterIndex < chapters.length - 1) {
       return chapters[currentChapterIndex + 1].id;
     }
     if (chapters.length > 0 && currentChapterIndex === chapters.length - 1) return null;
-    if (edition === "ar") return currentChapterId < 649 ? currentChapterId + 1 : null;
     return currentChapterId < totalChaptersCount ? currentChapterId + 1 : null;
-  }, [chapters, currentChapterIndex, currentChapterId, totalChaptersCount, edition]);
+  }, [chapters, currentChapterIndex, currentChapterId, totalChaptersCount]);
 
   const hasPrev = prevChapterId !== null;
   const hasNext = nextChapterId !== null;
@@ -1047,10 +1045,7 @@ export function ReaderInterface({
     async (id: number) => {
       const edChapters = manifestsRef.current[edition];
       if (edChapters && edChapters.length > 0 && !edChapters.some((c) => c.id === id)) {
-        // Wait for chapter snap (e.g. Ch. 1-405 -> 406 when entering Arabic edition) instead of firing a 404 fetch
-        return;
-      }
-      if (!edChapters && edition === "ar" && (id < 406 || id > 649)) {
+        // Wait for chapter snap instead of firing a 404 fetch when switching editions
         return;
       }
 
@@ -1169,20 +1164,19 @@ export function ReaderInterface({
       flushProgressNow();
 
       const nextCached = manifestsRef.current[nextEdition];
-      const nextFallbackId = nextCached?.[0]?.id ?? (nextEdition === "ar" ? 406 : 1);
-      const isOutOfRangeForAr =
-        nextEdition === "ar" && (currentChapterId < 406 || currentChapterId > 649);
-      const isMissingInCached =
-        Boolean(nextCached && nextCached.length > 0 && !nextCached.some((c) => c.id === currentChapterId));
+      const isMissingInCached = Boolean(
+        nextCached && nextCached.length > 0 && !nextCached.some((c) => c.id === currentChapterId)
+      );
 
-      if (isOutOfRangeForAr || isMissingInCached) {
+      if (isMissingInCached && nextCached) {
+        const fallback = nextCached[0]?.id ?? 1;
         targetRestorationScrollRef.current = undefined;
         setEdition(nextEdition);
-        setCurrentChapterId(nextFallbackId);
+        setCurrentChapterId(fallback);
         if (nextEdition === "ar") {
           showToast({
             type: "success",
-            message: "Arabic edition covers Volume 3 (Ch. 406–649). Jumped to Chapter 406.",
+            message: `Chapter ${currentChapterId} is not yet in the Arabic edition. Showing Chapter ${fallback}.`,
           });
         }
         return;

@@ -280,12 +280,12 @@ export function buildHomeJsonLd(baseUrl: string = SITE_URL) {
           },
           {
             "@type": "Book",
-            name: "القس المجنون — Arabic Translation (Volume 3: Ch. 406–649)",
+            name: "القس المجنون — Arabic Translation",
             bookFormat: "https://schema.org/EBook",
             inLanguage: "ar",
-            numberOfPages: 244,
+            numberOfPages: 466,
             isAccessibleForFree: true,
-            url: `${normalizedBase}/read?c=406&edition=ar`,
+            url: `${normalizedBase}/read?c=1&edition=ar`,
           },
           {
             "@type": "Book",

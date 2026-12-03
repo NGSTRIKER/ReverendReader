@@ -60,12 +60,12 @@ function splitChapterHeading(
     const cleanedAr = rawTitle.replace(/^الفصل\s+\d+\s*(?:[-:]\s*)?/i, "").trim();
     if (cleanedAr) {
       return {
-        kicker: `الفصل ${number} · المجلد الثالث`,
+        kicker: `الفصل ${number}`,
         headline: cleanedAr,
       };
     }
     return {
-      kicker: "القس المجنون · المجلد الثالث",
+      kicker: "القس المجنون",
       headline: rawTitle || `الفصل ${number}`,
     };
   }

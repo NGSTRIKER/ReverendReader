@@ -198,7 +198,7 @@ export function ChapterNavigation({
                 type="button"
                 role="radio"
                 aria-checked={isAr}
-                aria-label="Arabic translation (Volume 3: Chapters 406–649)"
+                aria-label="Arabic translation"
                 onClick={() => onChangeEdition("ar")}
                 className={`inline-flex h-9 sm:h-7 min-w-[32px] sm:min-w-[28px] items-center justify-center rounded-full px-1.5 sm:px-2 text-[11px] font-semibold transition-colors ${
                   isAr
