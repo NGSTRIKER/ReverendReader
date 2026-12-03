@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
 import { THEME_COOKIE, parseThemeCookie } from "@/lib/theme";
 import { SEO_KEYWORDS, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { getEditionHtmlLang, parseNovelEdition } from "@/lib/editions";
 import "./globals.css";
 
 const siteUrl = SITE_URL;
@@ -74,7 +75,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: SITE_NAME,
     locale: "en_US",
-    alternateLocale: ["zh_CN"],
+    alternateLocale: ["zh_CN", "ar_AR"],
     type: "website",
     images: [
       {
@@ -124,7 +125,7 @@ export default async function RootLayout({
   const cookieStore = await cookies();
   const theme = parseThemeCookie(cookieStore.get(THEME_COOKIE)?.value);
   const rawEdition = cookieStore.get("reverend_reader_edition")?.value;
-  const htmlLang = rawEdition === "zh" ? "zh-Hans" : "en";
+  const htmlLang = getEditionHtmlLang(parseNovelEdition(rawEdition));
 
   return (
     <html

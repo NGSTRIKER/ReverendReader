@@ -7,6 +7,7 @@ import { SynopsisSection } from "@/components/landing/SynopsisSection";
 import { ReaderHighlightsAndFaq } from "@/components/landing/ReaderHighlightsAndFaq";
 import { Footer } from "@/components/landing/Footer";
 import { SEO_KEYWORDS, SITE_NAME, SITE_URL, buildHomeJsonLd } from "@/lib/seo";
+import { parseNovelEdition } from "@/lib/editions";
 
 export const metadata: Metadata = {
   title: {
@@ -47,7 +48,7 @@ export default async function HomePage() {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   const cookieStore = await cookies();
   const rawCookieEdition = cookieStore.get("reverend_reader_edition")?.value;
-  const initialEdition: "en" | "zh" = rawCookieEdition === "zh" ? "zh" : "en";
+  const initialEdition = parseNovelEdition(rawCookieEdition);
   const lastReadRaw = cookieStore.get("reverend_last_read")?.value;
   const parsedLast = lastReadRaw ? parseInt(lastReadRaw, 10) : NaN;
   let continueChapter =

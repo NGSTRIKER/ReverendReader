@@ -2,7 +2,8 @@ import fs from "fs";
 import path from "path";
 import { Metadata } from "next";
 import { cookies } from "next/headers";
-import { ManifestData, ChapterMetadata } from "@/types/novel";
+import { ManifestData, ChapterMetadata, NovelEdition } from "@/types/novel";
+import { EDITION_ASSET_MAP, parseNovelEdition } from "@/lib/editions";
 import { ReaderInterface, InitialChapterInfo } from "@/components/reader/ReaderInterface";
 import { resolveSettingsFromCookies } from "@/lib/storage";
 import { cleanChapterContent } from "@/lib/chapterFetcher";
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Read Reverend Insanity (RI) Online Free — Chapter Reader",
     description:
-      "Ad-free chapter reader for all 2,334 chapters of Reverend Insanity (Gu Zhenren / 蛊真人) in English and Chinese raw.",
+      "Ad-free chapter reader for all 2,334 chapters of Reverend Insanity (Gu Zhenren / 蛊真人) in English, Chinese raw, and Arabic (Vol. 3).",
     url: "/read",
     type: "book",
     images: ["/opengraph-image"],
@@ -28,29 +29,20 @@ export const metadata: Metadata = {
 };
 
 // In-memory cached manifests on the server
-let cachedManifestEn: ManifestData | null = null;
-let cachedManifestZh: ManifestData | null = null;
+const cachedServerManifests: Partial<Record<NovelEdition, ManifestData>> = {};
 
-function getServerManifest(edition: "en" | "zh" = "en"): ManifestData {
-  if (edition === "zh") {
-    if (cachedManifestZh) return cachedManifestZh;
-    const manifestPath = path.join(process.cwd(), "public", "chapters-zh.json");
-    if (!fs.existsSync(manifestPath)) {
-      throw new Error("Chinese chapters manifest not found.");
-    }
-    const raw = fs.readFileSync(manifestPath, "utf-8");
-    cachedManifestZh = JSON.parse(raw) as ManifestData;
-    return cachedManifestZh;
-  }
+function getServerManifest(edition: NovelEdition = "en"): ManifestData {
+  const cached = cachedServerManifests[edition];
+  if (cached) return cached;
 
-  if (cachedManifestEn) return cachedManifestEn;
-  const manifestPath = path.join(process.cwd(), "public", "chapters.json");
+  const manifestPath = path.join(process.cwd(), "public", EDITION_ASSET_MAP[edition].manifestFile);
   if (!fs.existsSync(manifestPath)) {
-    throw new Error("Chapters manifest not found. Please run: python scripts/convert_epub.py");
+    throw new Error(`Chapters manifest (${edition}) not found at ${manifestPath}`);
   }
   const raw = fs.readFileSync(manifestPath, "utf-8");
-  cachedManifestEn = JSON.parse(raw) as ManifestData;
-  return cachedManifestEn;
+  const parsed = JSON.parse(raw) as ManifestData;
+  cachedServerManifests[edition] = parsed;
+  return parsed;
 }
 
 /**
@@ -59,12 +51,12 @@ function getServerManifest(edition: "en" | "zh" = "en"): ManifestData {
  */
 function getServerChapterContent(
   chapter: ChapterMetadata,
-  edition: "en" | "zh" = "en"
+  edition: NovelEdition = "en"
 ): string | null {
   if (!Number.isInteger(chapter.startByte) || chapter.startByte < 0 || !Number.isInteger(chapter.length) || chapter.length <= 0 || chapter.length > 2_000_000) {
     return null;
   }
-  const fileName = edition === "zh" ? "novel-zh.txt" : "novel.txt";
+  const fileName = EDITION_ASSET_MAP[edition].novelFile;
   const novelPath = path.join(process.cwd(), "public", fileName);
   let fd: number | null = null;
   try {
@@ -93,18 +85,17 @@ export default async function ReadPage({ searchParams }: ReadPageProps) {
   const cookieStore = await cookies();
   const rawLangParam = resolvedParams.lang || resolvedParams.edition;
   const cookieEdition = cookieStore.get("reverend_reader_edition")?.value;
-  const initialEdition: "en" | "zh" =
-    rawLangParam === "zh" || rawLangParam === "raw"
-      ? "zh"
-      : rawLangParam === "en"
-      ? "en"
-      : cookieEdition === "zh"
-      ? "zh"
-      : "en";
+  const initialEdition: NovelEdition = rawLangParam
+    ? parseNovelEdition(rawLangParam)
+    : parseNovelEdition(cookieEdition);
   const manifest = getServerManifest(initialEdition);
 
+  const firstAvailableChapterId = manifest.chapters[0]?.id ?? 1;
+  const hasValidChapterId = (id: number) => manifest.chapters.some((c) => c.id === id);
+
   const rawChapterParam = resolvedParams.c || resolvedParams.id;
-  let initialChapterId = 1;
+  let initialChapterId = firstAvailableChapterId;
+  let hasExplicitValidChapter = false;
   let initialScroll: number | undefined;
   let initialVersion: number | undefined;
   let initialUserId: string | undefined;
@@ -113,8 +104,9 @@ export default async function ReadPage({ searchParams }: ReadPageProps) {
 
   if (typeof rawChapterParam === "string") {
     const parsed = parseInt(rawChapterParam, 10);
-    if (!isNaN(parsed) && parsed >= 1 && parsed <= manifest.totalChapters) {
+    if (!isNaN(parsed) && hasValidChapterId(parsed)) {
       initialChapterId = parsed;
+      hasExplicitValidChapter = true;
     }
   }
 
@@ -138,7 +130,7 @@ export default async function ReadPage({ searchParams }: ReadPageProps) {
         initialVersion = progress?.version ?? 0;
         if (progress?.chapter_id) {
           const parsed = parseInt(progress.chapter_id, 10);
-          if (!isNaN(parsed) && parsed >= 1 && parsed <= manifest.totalChapters) {
+          if (!isNaN(parsed) && hasValidChapterId(parsed)) {
             cloudChapterId = parsed;
             cloudScroll = progress.scroll_position;
           }
@@ -152,11 +144,11 @@ export default async function ReadPage({ searchParams }: ReadPageProps) {
   if (typeof rawChapterParam !== "string" && cloudChapterId !== undefined) {
     initialChapterId = cloudChapterId;
     initialScroll = cloudScroll;
-  } else if (typeof rawChapterParam !== "string" && initialChapterId === 1) {
+  } else if (typeof rawChapterParam !== "string" && !hasExplicitValidChapter) {
     const lastReadCookie = cookieStore.get("reverend_last_read")?.value;
     if (lastReadCookie) {
       const parsedLast = parseInt(lastReadCookie, 10);
-      if (!isNaN(parsedLast) && parsedLast >= 1 && parsedLast <= manifest.totalChapters) {
+      if (!isNaN(parsedLast) && hasValidChapterId(parsedLast)) {
         initialChapterId = parsedLast;
       }
     }

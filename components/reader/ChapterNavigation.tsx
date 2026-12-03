@@ -119,6 +119,7 @@ export function ChapterNavigation({
   }, [hasPrev, hasNext, onPrev, onNext]);
 
   const isZh = edition === "zh";
+  const isAr = edition === "ar";
 
   return (
     <header
@@ -148,7 +149,11 @@ export function ChapterNavigation({
             aria-label={`Chapter ${currentChapter.number} of ${totalChapters} — Open chapters`}
             className="inline-flex h-11 sm:h-8 items-center rounded-full px-2 sm:px-2.5 font-mono text-xs font-medium text-muted hover:bg-sunken hover:text-ink transition-colors tnum flex-shrink-0"
           >
-            {isZh ? `第 ${currentChapter.number} 节` : `Ch. ${currentChapter.number}`}
+            {isZh
+              ? `第 ${currentChapter.number} 节`
+              : isAr
+                ? `فصل ${currentChapter.number}`
+                : `Ch. ${currentChapter.number}`}
           </button>
         </div>
 
@@ -164,11 +169,11 @@ export function ChapterNavigation({
               <button
                 type="button"
                 role="radio"
-                aria-checked={!isZh}
+                aria-checked={edition === "en"}
                 aria-label="English edition"
                 onClick={() => onChangeEdition("en")}
-                className={`inline-flex h-9 sm:h-7 min-w-[34px] sm:min-w-[30px] items-center justify-center rounded-full px-2 text-[11px] font-semibold transition-colors ${
-                  !isZh
+                className={`inline-flex h-9 sm:h-7 min-w-[32px] sm:min-w-[28px] items-center justify-center rounded-full px-1.5 sm:px-2 text-[11px] font-semibold transition-colors ${
+                  edition === "en"
                     ? "bg-surface text-ink shadow-sm"
                     : "text-muted hover:text-ink"
                 }`}
@@ -181,13 +186,27 @@ export function ChapterNavigation({
                 aria-checked={isZh}
                 aria-label="Chinese raw edition"
                 onClick={() => onChangeEdition("zh")}
-                className={`inline-flex h-9 sm:h-7 min-w-[34px] sm:min-w-[30px] items-center justify-center rounded-full px-2 text-[11px] font-semibold transition-colors ${
+                className={`inline-flex h-9 sm:h-7 min-w-[32px] sm:min-w-[28px] items-center justify-center rounded-full px-1.5 sm:px-2 text-[11px] font-semibold transition-colors ${
                   isZh
                     ? "bg-surface text-ink shadow-sm"
                     : "text-muted hover:text-ink"
                 }`}
               >
                 中
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={isAr}
+                aria-label="Arabic translation (Volume 3: Chapters 406–649)"
+                onClick={() => onChangeEdition("ar")}
+                className={`inline-flex h-9 sm:h-7 min-w-[32px] sm:min-w-[28px] items-center justify-center rounded-full px-1.5 sm:px-2 text-[11px] font-semibold transition-colors ${
+                  isAr
+                    ? "bg-surface text-ink shadow-sm"
+                    : "text-muted hover:text-ink"
+                }`}
+              >
+                AR
               </button>
             </div>
           )}

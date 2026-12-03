@@ -9,6 +9,7 @@ import React, { useState, useEffect, useCallback, useRef } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ManifestData, ReaderSettings, Bookmark, ChapterMetadata, NovelEdition } from "@/types/novel";
+import { EDITION_ASSET_MAP, getEditionHtmlLang } from "@/lib/editions";
 import { ChapterNavigation } from "./ChapterNavigation";
 import { ChapterContent } from "./ChapterContent";
 import { InteractionSidebar } from "./InteractionSidebar";
@@ -132,11 +133,12 @@ export function ReaderInterface({
   const totalChaptersCount = totalChapters ?? manifest?.totalChapters ?? 2334;
   const initialId = initialChapter?.id ?? initialChapterId ?? 1;
 
-  // Language & Edition State (English translation vs Chinese raw)
+  // Language & Edition State (English translation, Chinese raw, or Arabic Volume 3)
   const [edition, setEdition] = useState<NovelEdition>(initialEdition);
   const manifestsRef = useRef<Record<NovelEdition, ChapterMetadata[] | null>>({
-    en: manifest && manifest.edition !== "zh" ? manifest.chapters : null,
+    en: manifest && (!manifest.edition || manifest.edition === "en") ? manifest.chapters : null,
     zh: manifest && manifest.edition === "zh" ? manifest.chapters : null,
+    ar: manifest && manifest.edition === "ar" ? manifest.chapters : null,
   });
 
   // Ensure the chosen edition is persisted to localStorage, cookie, and <html lang>
@@ -144,7 +146,7 @@ export function ReaderInterface({
     try {
       localStorage.setItem("reverend_reader_edition", edition);
       setCookie("reverend_reader_edition", edition);
-      document.documentElement.lang = edition === "zh" ? "zh-Hans" : "en";
+      document.documentElement.lang = getEditionHtmlLang(edition);
     } catch {}
   }, [edition]);
 
@@ -381,20 +383,30 @@ export function ReaderInterface({
 
   // Asynchronously fetch chapters manifest in the background (prevents 488KB SSR HTML payload)
   useEffect(() => {
-    if (manifestsRef.current[edition] && manifestsRef.current[edition]!.length > 0) {
-      setChapters(manifestsRef.current[edition]!);
+    const applyLoadedChapters = (loaded: ChapterMetadata[]) => {
+      setChapters(loaded);
       setIsManifestLoading(false);
+      // If active chapter does not exist in this edition (e.g., Ch. 1-405 in Arabic Vol. 3), snap to first available chapter
+      if (loaded.length > 0 && !loaded.some((c) => c.id === currentChapterId)) {
+        targetRestorationScrollRef.current = undefined;
+        setCurrentChapterId(loaded[0].id);
+      }
+    };
+
+    const cached = manifestsRef.current[edition];
+    if (cached && cached.length > 0) {
+      applyLoadedChapters(cached);
       return;
     }
     let isMounted = true;
     setIsManifestLoading(true);
-    const manifestUrl = edition === "zh" ? "/chapters-zh.json" : "/chapters.json";
+    const manifestUrl = EDITION_ASSET_MAP[edition].manifestUrl;
     fetch(manifestUrl, { cache: "force-cache" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: ManifestData | null) => {
         if (isMounted && data?.chapters) {
           manifestsRef.current[edition] = data.chapters;
-          setChapters(data.chapters);
+          applyLoadedChapters(data.chapters);
         }
       })
       .catch(() => {})
@@ -404,7 +416,7 @@ export function ReaderInterface({
     return () => {
       isMounted = false;
     };
-  }, [edition]);
+  }, [edition, currentChapterId]);
 
   // Clean up object URLs when custom background changes or unmounts
   const handleSetCustomBg = useCallback((newUrl: string | null) => {
@@ -481,8 +493,29 @@ export function ReaderInterface({
     [chapters, currentChapterId, initialChapter]
   );
 
-  const hasPrev = currentChapterId > 1;
-  const hasNext = currentChapterId < totalChaptersCount;
+  const currentChapterIndex = React.useMemo(
+    () => chapters.findIndex((c) => c.id === currentChapterId),
+    [chapters, currentChapterId]
+  );
+
+  const prevChapterId = React.useMemo(() => {
+    if (currentChapterIndex > 0) return chapters[currentChapterIndex - 1].id;
+    if (chapters.length > 0 && currentChapterIndex === 0) return null;
+    if (edition === "ar") return currentChapterId > 406 ? currentChapterId - 1 : null;
+    return currentChapterId > 1 ? currentChapterId - 1 : null;
+  }, [chapters, currentChapterIndex, currentChapterId, edition]);
+
+  const nextChapterId = React.useMemo(() => {
+    if (currentChapterIndex >= 0 && currentChapterIndex < chapters.length - 1) {
+      return chapters[currentChapterIndex + 1].id;
+    }
+    if (chapters.length > 0 && currentChapterIndex === chapters.length - 1) return null;
+    if (edition === "ar") return currentChapterId < 649 ? currentChapterId + 1 : null;
+    return currentChapterId < totalChaptersCount ? currentChapterId + 1 : null;
+  }, [chapters, currentChapterIndex, currentChapterId, totalChaptersCount, edition]);
+
+  const hasPrev = prevChapterId !== null;
+  const hasNext = nextChapterId !== null;
 
   const isCurrentBookmarked = bookmarks.some((b) => b.chapterId === currentChapterId);
 
@@ -1012,9 +1045,12 @@ export function ReaderInterface({
   // Load Chapter Content
   const loadChapter = useCallback(
     async (id: number) => {
-      if (id < 1 || id > totalChaptersCount) {
-        setError(`Chapter #${id} not found.`);
-        setLoading(false);
+      const edChapters = manifestsRef.current[edition];
+      if (edChapters && edChapters.length > 0 && !edChapters.some((c) => c.id === id)) {
+        // Wait for chapter snap (e.g. Ch. 1-405 -> 406 when entering Arabic edition) instead of firing a 404 fetch
+        return;
+      }
+      if (!edChapters && edition === "ar" && (id < 406 || id > 649)) {
         return;
       }
 
@@ -1045,12 +1081,12 @@ export function ReaderInterface({
           window.scrollTo({ top: 0, behavior: "instant" });
         }
 
-        // Preload next and previous chapters in background
-        if (id + 1 <= totalChaptersCount) {
-          preloadChapter({ id: id + 1 }, edition);
+        // Preload adjacent chapters in background
+        if (nextChapterId !== null) {
+          preloadChapter({ id: nextChapterId }, edition);
         }
-        if (id - 1 >= 1) {
-          preloadChapter({ id: id - 1 }, edition);
+        if (prevChapterId !== null) {
+          preloadChapter({ id: prevChapterId }, edition);
         }
       } catch (err: unknown) {
         const message = err instanceof Error ? err.message : "Couldn't load this chapter right now.";
@@ -1058,7 +1094,7 @@ export function ReaderInterface({
         setLoading(false);
       }
     },
-    [totalChaptersCount, edition]
+    [edition, prevChapterId, nextChapterId]
   );
 
   const isInitialMount = useRef(true);
@@ -1068,31 +1104,31 @@ export function ReaderInterface({
       isInitialMount.current = false;
       if (initialContent && currentChapterId === initialId) {
         // Content was pre-rendered by SSR; preload adjacent chapters
-        if (currentChapterId + 1 <= totalChaptersCount) {
-          preloadChapter({ id: currentChapterId + 1 }, edition);
+        if (nextChapterId !== null) {
+          preloadChapter({ id: nextChapterId }, edition);
         }
-        if (currentChapterId > 1) {
-          preloadChapter({ id: currentChapterId - 1 }, edition);
+        if (prevChapterId !== null) {
+          preloadChapter({ id: prevChapterId }, edition);
         }
         return;
       }
     }
     loadChapter(currentChapterId);
-  }, [currentChapterId, loadChapter, initialContent, initialId, totalChaptersCount, edition]);
+  }, [currentChapterId, loadChapter, initialContent, initialId, prevChapterId, nextChapterId, edition]);
 
   const handlePrev = useCallback(() => {
-    if (hasPrev) {
+    if (prevChapterId !== null) {
       flushProgressNow();
-      setCurrentChapterId((prev) => prev - 1);
+      setCurrentChapterId(prevChapterId);
     }
-  }, [hasPrev, flushProgressNow]);
+  }, [prevChapterId, flushProgressNow]);
 
   const handleNext = useCallback(() => {
-    if (hasNext) {
+    if (nextChapterId !== null) {
       flushProgressNow();
-      setCurrentChapterId((prev) => prev + 1);
+      setCurrentChapterId(nextChapterId);
     }
-  }, [hasNext, flushProgressNow]);
+  }, [nextChapterId, flushProgressNow]);
 
   const chapterParagraphs = React.useMemo(() => {
     if (!content) return [];
@@ -1131,6 +1167,27 @@ export function ReaderInterface({
     (nextEdition: NovelEdition) => {
       if (nextEdition === edition) return;
       flushProgressNow();
+
+      const nextCached = manifestsRef.current[nextEdition];
+      const nextFallbackId = nextCached?.[0]?.id ?? (nextEdition === "ar" ? 406 : 1);
+      const isOutOfRangeForAr =
+        nextEdition === "ar" && (currentChapterId < 406 || currentChapterId > 649);
+      const isMissingInCached =
+        Boolean(nextCached && nextCached.length > 0 && !nextCached.some((c) => c.id === currentChapterId));
+
+      if (isOutOfRangeForAr || isMissingInCached) {
+        targetRestorationScrollRef.current = undefined;
+        setEdition(nextEdition);
+        setCurrentChapterId(nextFallbackId);
+        if (nextEdition === "ar") {
+          showToast({
+            type: "success",
+            message: "Arabic edition covers Volume 3 (Ch. 406–649). Jumped to Chapter 406.",
+          });
+        }
+        return;
+      }
+
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       if (maxScroll > 0) {
         const currentRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
@@ -1140,7 +1197,7 @@ export function ReaderInterface({
       }
       setEdition(nextEdition);
     },
-    [edition, flushProgressNow]
+    [edition, currentChapterId, flushProgressNow, showToast]
   );
 
   const handleOpenToc = useCallback(() => {

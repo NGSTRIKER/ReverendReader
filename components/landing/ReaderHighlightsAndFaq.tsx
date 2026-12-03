@@ -82,6 +82,12 @@ export function ReaderHighlightsAndFaq() {
               >
                 <span>阅读中文原版</span>
               </Link>
+              <Link
+                href="/read?c=406&edition=ar"
+                className="inline-flex min-h-[44px] items-center gap-1.5 px-2 text-xs font-medium text-muted hover:text-accent transition-colors underline underline-offset-4 decoration-line-strong"
+              >
+                <span dir="rtl" lang="ar">اقرأ العربية (ج3)</span>
+              </Link>
             </div>
           </div>
 

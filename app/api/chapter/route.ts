@@ -1,36 +1,24 @@
 import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
-import { ManifestData } from "@/types/novel";
+import { ManifestData, NovelEdition } from "@/types/novel";
+import { EDITION_ASSET_MAP, parseNovelEdition } from "@/lib/editions";
 
-let cachedManifestEn: ManifestData | null = null;
-let cachedManifestEnTime = 0;
-let cachedManifestZh: ManifestData | null = null;
-let cachedManifestZhTime = 0;
-let cachedNovelSizeEn: number | null = null;
-let cachedNovelSizeEnTime = 0;
-let cachedNovelSizeZh: number | null = null;
-let cachedNovelSizeZhTime = 0;
+const manifestCache: Partial<Record<NovelEdition, { data: ManifestData; cachedAt: number }>> = {};
+const novelSizeCache: Partial<Record<NovelEdition, { size: number; cachedAt: number }>> = {};
 const NOVEL_SIZE_TTL_MS = 60_000;
 
-async function getNovelSize(novelPath: string, edition: string): Promise<number | null> {
+async function getNovelSize(novelPath: string, edition: NovelEdition): Promise<number | null> {
   const now = Date.now();
-  const cachedSize = edition === "zh" ? cachedNovelSizeZh : cachedNovelSizeEn;
-  const cachedTime = edition === "zh" ? cachedNovelSizeZhTime : cachedNovelSizeEnTime;
+  const cached = novelSizeCache[edition];
 
-  if (cachedSize !== null && now - cachedTime < NOVEL_SIZE_TTL_MS) {
-    return cachedSize;
+  if (cached && now - cached.cachedAt < NOVEL_SIZE_TTL_MS) {
+    return cached.size;
   }
 
   try {
     const stats = await fs.promises.stat(novelPath);
-    if (edition === "zh") {
-      cachedNovelSizeZh = stats.size;
-      cachedNovelSizeZhTime = now;
-    } else {
-      cachedNovelSizeEn = stats.size;
-      cachedNovelSizeEnTime = now;
-    }
+    novelSizeCache[edition] = { size: stats.size, cachedAt: now };
     return stats.size;
   } catch {
     return null;
@@ -84,38 +72,23 @@ setInterval(() => {
   }
 }, 300000).unref?.();
 
-function getManifest(edition: "en" | "zh" = "en"): ManifestData | null {
+function getManifest(edition: NovelEdition = "en"): ManifestData | null {
   const now = Date.now();
-  if (edition === "zh") {
-    if (cachedManifestZh && now - cachedManifestZhTime < 60000) {
-      return cachedManifestZh;
-    }
-    const manifestPath = path.join(process.cwd(), "public", "chapters-zh.json");
-    if (!fs.existsSync(manifestPath)) return null;
-    try {
-      const raw = fs.readFileSync(manifestPath, "utf-8");
-      cachedManifestZh = JSON.parse(raw) as ManifestData;
-      cachedManifestZhTime = now;
-      return cachedManifestZh;
-    } catch {
-      return null;
-    }
+  const cached = manifestCache[edition];
+  if (cached && now - cached.cachedAt < 60000) {
+    return cached.data;
   }
 
-  if (cachedManifestEn && now - cachedManifestEnTime < 60000) {
-    return cachedManifestEn;
-  }
-
-  const manifestPath = path.join(process.cwd(), "public", "chapters.json");
+  const manifestPath = path.join(process.cwd(), "public", EDITION_ASSET_MAP[edition].manifestFile);
   if (!fs.existsSync(manifestPath)) {
     return null;
   }
 
   try {
     const raw = fs.readFileSync(manifestPath, "utf-8");
-    cachedManifestEn = JSON.parse(raw) as ManifestData;
-    cachedManifestEnTime = now;
-    return cachedManifestEn;
+    const parsed = JSON.parse(raw) as ManifestData;
+    manifestCache[edition] = { data: parsed, cachedAt: now };
+    return parsed;
   } catch {
     return null;
   }
@@ -142,8 +115,7 @@ export async function GET(request: NextRequest) {
 
   const { searchParams } = new URL(request.url);
   const idParam = searchParams.get("id");
-  const rawEdition = searchParams.get("edition") || searchParams.get("lang");
-  const edition: "en" | "zh" = rawEdition === "zh" || rawEdition === "raw" ? "zh" : "en";
+  const edition = parseNovelEdition(searchParams.get("edition") || searchParams.get("lang"));
 
   if (!idParam) {
     return NextResponse.json({ error: "Missing chapter ID" }, { status: 400 });
@@ -164,7 +136,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Chapter not found" }, { status: 404 });
   }
 
-  const novelFileName = edition === "zh" ? "novel-zh.txt" : "novel.txt";
+  const novelFileName = EDITION_ASSET_MAP[edition].novelFile;
   const novelPath = path.join(process.cwd(), "public", novelFileName);
   const novelSize = await getNovelSize(novelPath, edition);
   if (novelSize === null) {

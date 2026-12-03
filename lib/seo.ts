@@ -106,7 +106,7 @@ export const NOVEL_DISCOVERY_TAGS: readonly { label: string; href: string }[] = 
   { label: "The Legends of Ren Zu", href: "/read?toc=1" },
   { label: "All 2,334 Chapters", href: "/read?toc=1" },
   { label: "Ad-Free Web Novel Reader", href: "/read" },
-  { label: "English & Chinese Raw", href: "/read?edition=zh" },
+  { label: "English, Chinese & Arabic (Vol. 3)", href: "/read?edition=ar" },
   { label: "Free EPUB Download", href: "/downloads/Reverend_Insanity.epub" },
   { label: "Xuanhuan & Progression", href: "/#volumes" },
 ];
@@ -168,7 +168,7 @@ export function buildHomeJsonLd(baseUrl: string = SITE_URL) {
         alternateName: ["RI Reader", "Reverend Insanity Online", "Gu Zhenren Reader"],
         description:
           "Free, ad-free online reader for all 2,334 chapters of Reverend Insanity (RI / Gu Zhenren / 蛊真人) in English and Chinese raw, with offline EPUB downloads and synced progress.",
-        inLanguage: ["en", "zh-Hans"],
+        inLanguage: ["en", "zh-Hans", "ar"],
         keywords: SEO_KEYWORDS.slice(0, 35).join(", "),
         potentialAction: {
           "@type": "ReadAction",
@@ -247,7 +247,7 @@ export function buildHomeJsonLd(baseUrl: string = SITE_URL) {
           "Web Novel",
         ],
         numberOfPages: NOVEL_CHAPTER_COUNT,
-        inLanguage: ["en", "zh-Hans"],
+        inLanguage: ["en", "zh-Hans", "ar"],
         isAccessibleForFree: true,
         keywords: SEO_KEYWORDS.join(", "),
         description:
@@ -277,6 +277,15 @@ export function buildHomeJsonLd(baseUrl: string = SITE_URL) {
             numberOfPages: NOVEL_CHAPTER_COUNT,
             isAccessibleForFree: true,
             url: `${normalizedBase}/read?edition=zh`,
+          },
+          {
+            "@type": "Book",
+            name: "القس المجنون — Arabic Translation (Volume 3: Ch. 406–649)",
+            bookFormat: "https://schema.org/EBook",
+            inLanguage: "ar",
+            numberOfPages: 244,
+            isAccessibleForFree: true,
+            url: `${normalizedBase}/read?c=406&edition=ar`,
           },
           {
             "@type": "Book",

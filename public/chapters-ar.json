@@ -1,0 +1,2213 @@
+{
+  "novelTitle": "القس المجنون (المجلد الثالث)",
+  "author": "Gu Zhenren (蛊真人)",
+  "edition": "ar",
+  "language": "ar",
+  "volume": 3,
+  "chapterRange": {
+    "start": 406,
+    "end": 649
+  },
+  "totalChapters": 244,
+  "totalWords": 464818,
+  "totalBytes": 4615198,
+  "generatedAt": "2026-12-03T15:01:03Z",
+  "chapters": [
+    {
+      "id": 406,
+      "number": 406,
+      "title": "الفصل 406 - فنغ جيو جي",
+      "startByte": 0,
+      "endByte": 17063,
+      "length": 17063,
+      "wordCount": 1730
+    },
+    {
+      "id": 407,
+      "number": 407,
+      "title": "الفصل 407 - هدف طائفة الكركي الخالدة",
+      "startByte": 17063,
+      "endByte": 37534,
+      "length": 20471,
+      "wordCount": 2052
+    },
+    {
+      "id": 408,
+      "number": 408,
+      "title": "الفصل 408 - فانغ يوان يستعيد وعيه",
+      "startByte": 37534,
+      "endByte": 55360,
+      "length": 17826,
+      "wordCount": 1752
+    },
+    {
+      "id": 409,
+      "number": 409,
+      "title": "الفصل 409 - إدارة الأرض المباركة",
+      "startByte": 55360,
+      "endByte": 75432,
+      "length": 20072,
+      "wordCount": 1985
+    },
+    {
+      "id": 410,
+      "number": 410,
+      "title": "الفصل 410 - أحجار جبل دانغ هون",
+      "startByte": 75432,
+      "endByte": 92427,
+      "length": 16995,
+      "wordCount": 1748
+    },
+    {
+      "id": 411,
+      "number": 411,
+      "title": "الفصل 411 - خطط المستقبل الكبير",
+      "startByte": 92427,
+      "endByte": 111358,
+      "length": 18931,
+      "wordCount": 1959
+    },
+    {
+      "id": 412,
+      "number": 412,
+      "title": "الفصل 412 - أنا أحب خوفك",
+      "startByte": 111358,
+      "endByte": 127812,
+      "length": 16454,
+      "wordCount": 1609
+    },
+    {
+      "id": 413,
+      "number": 413,
+      "title": "الفصل 413 - عرض",
+      "startByte": 127812,
+      "endByte": 144545,
+      "length": 16733,
+      "wordCount": 1650
+    },
+    {
+      "id": 414,
+      "number": 414,
+      "title": "الفصل 414 - ضمير من هم في السلطة",
+      "startByte": 144545,
+      "endByte": 160817,
+      "length": 16272,
+      "wordCount": 1578
+    },
+    {
+      "id": 415,
+      "number": 415,
+      "title": "الفصل 415 - ليوم غد!",
+      "startByte": 160817,
+      "endByte": 178003,
+      "length": 17186,
+      "wordCount": 1639
+    },
+    {
+      "id": 416,
+      "number": 416,
+      "title": "الفصل 416 - تحمل الكارثة الأرضية ) (1/2",
+      "startByte": 178003,
+      "endByte": 195281,
+      "length": 17278,
+      "wordCount": 1695
+    },
+    {
+      "id": 417,
+      "number": 417,
+      "title": "الفصل 417 - تحمل كارثة الأرض ) (2/2",
+      "startByte": 195281,
+      "endByte": 213229,
+      "length": 17948,
+      "wordCount": 1786
+    },
+    {
+      "id": 418,
+      "number": 418,
+      "title": "الفصل 418 - الخسائر والمكاسب",
+      "startByte": 213229,
+      "endByte": 231278,
+      "length": 18049,
+      "wordCount": 1817
+    },
+    {
+      "id": 419,
+      "number": 419,
+      "title": "الفصل 419 - ألم فانغ تشنغ",
+      "startByte": 231278,
+      "endByte": 247934,
+      "length": 16656,
+      "wordCount": 1680
+    },
+    {
+      "id": 420,
+      "number": 420,
+      "title": "الفصل 420 - لقاء الاخوة",
+      "startByte": 247934,
+      "endByte": 264849,
+      "length": 16915,
+      "wordCount": 1691
+    },
+    {
+      "id": 421,
+      "number": 421,
+      "title": "الفصل 421 - تطور قبيلة رجال الصخور",
+      "startByte": 264849,
+      "endByte": 283951,
+      "length": 19102,
+      "wordCount": 1877
+    },
+    {
+      "id": 422,
+      "number": 422,
+      "title": "الفصل 422 - شبح الروح الشيطان الموقر",
+      "startByte": 283951,
+      "endByte": 302229,
+      "length": 18278,
+      "wordCount": 1855
+    },
+    {
+      "id": 423,
+      "number": 423,
+      "title": "الفصل 423 - فانغ يوان أيها الوغد الصغير!",
+      "startByte": 302229,
+      "endByte": 320017,
+      "length": 17788,
+      "wordCount": 1819
+    },
+    {
+      "id": 424,
+      "number": 424,
+      "title": "الفصل 424 - سنذبح الخالد",
+      "startByte": 320017,
+      "endByte": 337981,
+      "length": 17964,
+      "wordCount": 1746
+    },
+    {
+      "id": 425,
+      "number": 425,
+      "title": "الفصل 425 - دودة القو الخالدة والوحل",
+      "startByte": 337981,
+      "endByte": 357053,
+      "length": 19072,
+      "wordCount": 1908
+    },
+    {
+      "id": 426,
+      "number": 426,
+      "title": "الفصل 426 - التنقل في السهول الشمالية",
+      "startByte": 357053,
+      "endByte": 373498,
+      "length": 16445,
+      "wordCount": 1619
+    },
+    {
+      "id": 427,
+      "number": 427,
+      "title": "الفصل 427 - فقط خذني",
+      "startByte": 373498,
+      "endByte": 391354,
+      "length": 17856,
+      "wordCount": 1788
+    },
+    {
+      "id": 428,
+      "number": 428,
+      "title": "الفصل 428 - بحر وجه شبح عباد الشمس",
+      "startByte": 391354,
+      "endByte": 409052,
+      "length": 17698,
+      "wordCount": 1800
+    },
+    {
+      "id": 429,
+      "number": 429,
+      "title": "الفصل 429 - غراب الظل",
+      "startByte": 409052,
+      "endByte": 425058,
+      "length": 16006,
+      "wordCount": 1592
+    },
+    {
+      "id": 430,
+      "number": 430,
+      "title": "الفصل 430 - عجلة العظام البيضاء",
+      "startByte": 425058,
+      "endByte": 442448,
+      "length": 17390,
+      "wordCount": 1747
+    },
+    {
+      "id": 431,
+      "number": 431,
+      "title": "الفصل 431 - وفاة تشانغ شان يين",
+      "startByte": 442448,
+      "endByte": 459792,
+      "length": 17344,
+      "wordCount": 1773
+    },
+    {
+      "id": 432,
+      "number": 432,
+      "title": "الفصل 432 - غو الجلد البشري",
+      "startByte": 459792,
+      "endByte": 476108,
+      "length": 16316,
+      "wordCount": 1653
+    },
+    {
+      "id": 433,
+      "number": 433,
+      "title": "الفصل 433 - غو غسل الثلوج",
+      "startByte": 476108,
+      "endByte": 494440,
+      "length": 18332,
+      "wordCount": 1838
+    },
+    {
+      "id": 434,
+      "number": 434,
+      "title": "الفصل 434 - تشانغ شان يين ،كن زوجي!",
+      "startByte": 494440,
+      "endByte": 514135,
+      "length": 19695,
+      "wordCount": 1952
+    },
+    {
+      "id": 435,
+      "number": 435,
+      "title": "الفصل 435 - لا تسد طريقي إلى النجاح!",
+      "startByte": 514135,
+      "endByte": 532852,
+      "length": 18717,
+      "wordCount": 1882
+    },
+    {
+      "id": 436,
+      "number": 436,
+      "title": "الفصل 436 - لست نادما حتى لو مت على طول الطريق",
+      "startByte": 532852,
+      "endByte": 551193,
+      "length": 18341,
+      "wordCount": 1844
+    },
+    {
+      "id": 437,
+      "number": 437,
+      "title": "الفصل 437 - ملك ذئاب الرياح",
+      "startByte": 551193,
+      "endByte": 567883,
+      "length": 16690,
+      "wordCount": 1631
+    },
+    {
+      "id": 438,
+      "number": 438,
+      "title": "الفصل 438 - المحسن تشانغ شان يين",
+      "startByte": 567883,
+      "endByte": 583553,
+      "length": 15670,
+      "wordCount": 1567
+    },
+    {
+      "id": 439,
+      "number": 439,
+      "title": "الفصل 439 - معسكر قبيلة جي",
+      "startByte": 583553,
+      "endByte": 600522,
+      "length": 16969,
+      "wordCount": 1637
+    },
+    {
+      "id": 440,
+      "number": 440,
+      "title": "الفصل 440 - عشر سنوات من الرياح والثلوج",
+      "startByte": 600522,
+      "endByte": 617547,
+      "length": 17025,
+      "wordCount": 1711
+    },
+    {
+      "id": 441,
+      "number": 441,
+      "title": "الفصل 441 - “ثروة السماء المتنافسة” ما هونغ يون",
+      "startByte": 617547,
+      "endByte": 635234,
+      "length": 17687,
+      "wordCount": 1765
+    },
+    {
+      "id": 442,
+      "number": 442,
+      "title": "الفصل 442 - غو قوة جون",
+      "startByte": 635234,
+      "endByte": 655458,
+      "length": 20224,
+      "wordCount": 2033
+    },
+    {
+      "id": 443,
+      "number": 443,
+      "title": "الفصل 443 - تحدي رجل القبيلة",
+      "startByte": 655458,
+      "endByte": 672299,
+      "length": 16841,
+      "wordCount": 1756
+    },
+    {
+      "id": 444,
+      "number": 444,
+      "title": "الفصل 444 - دعوة قبيلة مان",
+      "startByte": 672299,
+      "endByte": 689039,
+      "length": 16740,
+      "wordCount": 1741
+    },
+    {
+      "id": 445,
+      "number": 445,
+      "title": "الفصل 445 - إصلاح عجلة العظم الأبيض",
+      "startByte": 689039,
+      "endByte": 706648,
+      "length": 17609,
+      "wordCount": 1785
+    },
+    {
+      "id": 446,
+      "number": 446,
+      "title": "الفصل 446 - الغو الخالد من مسار الروح غوي وانغ",
+      "startByte": 706648,
+      "endByte": 723136,
+      "length": 16488,
+      "wordCount": 1684
+    },
+    {
+      "id": 447,
+      "number": 447,
+      "title": "الفصل 447 - غو التلميحات والأدلة",
+      "startByte": 723136,
+      "endByte": 738220,
+      "length": 15084,
+      "wordCount": 1540
+    },
+    {
+      "id": 448,
+      "number": 448,
+      "title": "الفصل 448 - الحصول على غو آخر من الرتبة الخامسة",
+      "startByte": 738220,
+      "endByte": 753569,
+      "length": 15349,
+      "wordCount": 1568
+    },
+    {
+      "id": 449,
+      "number": 449,
+      "title": "الفصل 449 - القوة هي الأكثر أهمية",
+      "startByte": 753569,
+      "endByte": 771079,
+      "length": 17510,
+      "wordCount": 1772
+    },
+    {
+      "id": 450,
+      "number": 450,
+      "title": "الفصل 450 - قياس مكانة الرجال العظماء بمقياس الرجال الصغار",
+      "startByte": 771079,
+      "endByte": 788949,
+      "length": 17870,
+      "wordCount": 1839
+    },
+    {
+      "id": 451,
+      "number": 451,
+      "title": "الفصل 451 - مجموعة ذئاب السلحفاة",
+      "startByte": 788949,
+      "endByte": 808225,
+      "length": 19276,
+      "wordCount": 1901
+    },
+    {
+      "id": 452,
+      "number": 452,
+      "title": "الفصل 452 - معركة شديدة ) (1/3",
+      "startByte": 808225,
+      "endByte": 825533,
+      "length": 17308,
+      "wordCount": 1708
+    },
+    {
+      "id": 453,
+      "number": 453,
+      "title": "الفصل 453 - معركة شديدة ) (2/3",
+      "startByte": 825533,
+      "endByte": 844161,
+      "length": 18628,
+      "wordCount": 1857
+    },
+    {
+      "id": 454,
+      "number": 454,
+      "title": "الفصل 454 - معركة شديدة ) (3/3",
+      "startByte": 844161,
+      "endByte": 862847,
+      "length": 18686,
+      "wordCount": 1901
+    },
+    {
+      "id": 455,
+      "number": 455,
+      "title": "الفصل 455 - الاعتداء الليلي",
+      "startByte": 862847,
+      "endByte": 879948,
+      "length": 17101,
+      "wordCount": 1719
+    },
+    {
+      "id": 456,
+      "number": 456,
+      "title": "الفصل 456 - دعوة البطل",
+      "startByte": 879948,
+      "endByte": 897147,
+      "length": 17199,
+      "wordCount": 1678
+    },
+    {
+      "id": 457,
+      "number": 457,
+      "title": "الفصل 457 - الملك الذئب ،أين هي تعزيزاتك ؟!",
+      "startByte": 897147,
+      "endByte": 915017,
+      "length": 17870,
+      "wordCount": 1736
+    },
+    {
+      "id": 458,
+      "number": 458,
+      "title": "الفصل 458 - وفاة زعيم القبيلة القديم",
+      "startByte": 915017,
+      "endByte": 932330,
+      "length": 17313,
+      "wordCount": 1749
+    },
+    {
+      "id": 459,
+      "number": 459,
+      "title": "الفصل 459 - المباركة الأرض لانغ يا",
+      "startByte": 932330,
+      "endByte": 950929,
+      "length": 18599,
+      "wordCount": 1876
+    },
+    {
+      "id": 460,
+      "number": 460,
+      "title": "الفصل 460 - الخالد رقم واحد في مسار التحسين على مر العصور",
+      "startByte": 950929,
+      "endByte": 970302,
+      "length": 19373,
+      "wordCount": 1904
+    },
+    {
+      "id": 461,
+      "number": 461,
+      "title": "الفصل 461 - نبوءة",
+      "startByte": 970302,
+      "endByte": 989179,
+      "length": 18877,
+      "wordCount": 1889
+    },
+    {
+      "id": 462,
+      "number": 462,
+      "title": "الفصل 462 - تبادل القو",
+      "startByte": 989179,
+      "endByte": 1007579,
+      "length": 18400,
+      "wordCount": 1848
+    },
+    {
+      "id": 463,
+      "number": 463,
+      "title": "الفصل 463 - إحراج فانغ يوان",
+      "startByte": 1007579,
+      "endByte": 1027295,
+      "length": 19716,
+      "wordCount": 1951
+    },
+    {
+      "id": 464,
+      "number": 464,
+      "title": "الفصل 464 - إما الحياة الأبدية أو الخراء",
+      "startByte": 1027295,
+      "endByte": 1047531,
+      "length": 20236,
+      "wordCount": 2030
+    },
+    {
+      "id": 465,
+      "number": 465,
+      "title": "الفصل 465 - سماء الليل جميلة حقا",
+      "startByte": 1047531,
+      "endByte": 1065600,
+      "length": 18069,
+      "wordCount": 1798
+    },
+    {
+      "id": 466,
+      "number": 466,
+      "title": "الفصل 466 - لا يوجد شيء لا يمكن بيعه",
+      "startByte": 1065600,
+      "endByte": 1087038,
+      "length": 21438,
+      "wordCount": 2100
+    },
+    {
+      "id": 467,
+      "number": 467,
+      "title": "الفصل 467 - مسار الحكمة",
+      "startByte": 1087038,
+      "endByte": 1105588,
+      "length": 18550,
+      "wordCount": 1848
+    },
+    {
+      "id": 468,
+      "number": 468,
+      "title": "الفصل 468 - مخطط",
+      "startByte": 1105588,
+      "endByte": 1124732,
+      "length": 19144,
+      "wordCount": 1924
+    },
+    {
+      "id": 469,
+      "number": 469,
+      "title": "الفصل 469 - الشطرنج الحي",
+      "startByte": 1124732,
+      "endByte": 1145387,
+      "length": 20655,
+      "wordCount": 2017
+    },
+    {
+      "id": 470,
+      "number": 470,
+      "title": "الفصل 470 - شيطان الماء",
+      "startByte": 1145387,
+      "endByte": 1162687,
+      "length": 17300,
+      "wordCount": 1774
+    },
+    {
+      "id": 471,
+      "number": 471,
+      "title": "الفصل 471 - الملك الذئب ،هل أنت مجنون؟!",
+      "startByte": 1162687,
+      "endByte": 1174554,
+      "length": 11867,
+      "wordCount": 1191
+    },
+    {
+      "id": 472,
+      "number": 472,
+      "title": "الفصل 472 - قوة مسار الاستعباد!",
+      "startByte": 1174554,
+      "endByte": 1192725,
+      "length": 18171,
+      "wordCount": 1860
+    },
+    {
+      "id": 473,
+      "number": 473,
+      "title": "الفصل 473",
+      "startByte": 1192725,
+      "endByte": 1209781,
+      "length": 17056,
+      "wordCount": 1797
+    },
+    {
+      "id": 474,
+      "number": 474,
+      "title": "الفصل 474",
+      "startByte": 1209781,
+      "endByte": 1227924,
+      "length": 18143,
+      "wordCount": 1807
+    },
+    {
+      "id": 475,
+      "number": 475,
+      "title": "الفصل 475 - إرتفاع الزراعة",
+      "startByte": 1227924,
+      "endByte": 1246733,
+      "length": 18809,
+      "wordCount": 1894
+    },
+    {
+      "id": 476,
+      "number": 476,
+      "title": "الفصل 476 - سمكة فقاعة الهواء",
+      "startByte": 1246733,
+      "endByte": 1267277,
+      "length": 20544,
+      "wordCount": 2000
+    },
+    {
+      "id": 477,
+      "number": 477,
+      "title": "الفصل 477 - غو إخفاء التنفس المرتبة الخامسة",
+      "startByte": 1267277,
+      "endByte": 1285574,
+      "length": 18297,
+      "wordCount": 1873
+    },
+    {
+      "id": 478,
+      "number": 478,
+      "title": "الفصل 478 - الدعامة الأساسية",
+      "startByte": 1285574,
+      "endByte": 1304495,
+      "length": 18921,
+      "wordCount": 1903
+    },
+    {
+      "id": 479,
+      "number": 479,
+      "title": "الفصل 479 - الطقس الجيد للقتل",
+      "startByte": 1304495,
+      "endByte": 1322316,
+      "length": 17821,
+      "wordCount": 1786
+    },
+    {
+      "id": 480,
+      "number": 480,
+      "title": "الفصل 480 - مت ,مت",
+      "startByte": 1322316,
+      "endByte": 1340730,
+      "length": 18414,
+      "wordCount": 1849
+    },
+    {
+      "id": 481,
+      "number": 481,
+      "title": "الفصل 481 - باي تساو تشوان",
+      "startByte": 1340730,
+      "endByte": 1358605,
+      "length": 17875,
+      "wordCount": 1793
+    },
+    {
+      "id": 482,
+      "number": 482,
+      "title": "الفصل 482 - بي يان فاي",
+      "startByte": 1358605,
+      "endByte": 1376096,
+      "length": 17491,
+      "wordCount": 1799
+    },
+    {
+      "id": 483,
+      "number": 483,
+      "title": "الفصل 483 - التراجع بأمان",
+      "startByte": 1376096,
+      "endByte": 1395641,
+      "length": 19545,
+      "wordCount": 2012
+    },
+    {
+      "id": 484,
+      "number": 484,
+      "title": "الفصل 484 - التأثير",
+      "startByte": 1395641,
+      "endByte": 1414547,
+      "length": 18906,
+      "wordCount": 1917
+    },
+    {
+      "id": 485,
+      "number": 485,
+      "title": "الفصل 485 - التآمر على روح الأرض",
+      "startByte": 1414547,
+      "endByte": 1433722,
+      "length": 19175,
+      "wordCount": 1920
+    },
+    {
+      "id": 486,
+      "number": 486,
+      "title": "الفصل 486 - تم الحصول على اثنين من الغو الخالد!",
+      "startByte": 1433722,
+      "endByte": 1451905,
+      "length": 18183,
+      "wordCount": 1862
+    },
+    {
+      "id": 487,
+      "number": 487,
+      "title": "الفصل 487 - صفقة الغو الخالد",
+      "startByte": 1451905,
+      "endByte": 1472971,
+      "length": 21066,
+      "wordCount": 2168
+    },
+    {
+      "id": 488,
+      "number": 488,
+      "title": "الفصل 488 - ما يينغ جي",
+      "startByte": 1472971,
+      "endByte": 1490270,
+      "length": 17299,
+      "wordCount": 1777
+    },
+    {
+      "id": 489,
+      "number": 489,
+      "title": "الفصل 489 - النقاش حول تشانغ شان يين",
+      "startByte": 1490270,
+      "endByte": 1511067,
+      "length": 20797,
+      "wordCount": 2078
+    },
+    {
+      "id": 490,
+      "number": 490,
+      "title": "الفصل 490",
+      "startByte": 1511067,
+      "endByte": 1529636,
+      "length": 18569,
+      "wordCount": 1886
+    },
+    {
+      "id": 491,
+      "number": 491,
+      "title": "الفصل 491",
+      "startByte": 1529636,
+      "endByte": 1547618,
+      "length": 17982,
+      "wordCount": 1836
+    },
+    {
+      "id": 492,
+      "number": 492,
+      "title": "الفصل 492",
+      "startByte": 1547618,
+      "endByte": 1566399,
+      "length": 18781,
+      "wordCount": 1948
+    },
+    {
+      "id": 493,
+      "number": 493,
+      "title": "الفصل 493",
+      "startByte": 1566399,
+      "endByte": 1584109,
+      "length": 17710,
+      "wordCount": 1782
+    },
+    {
+      "id": 494,
+      "number": 494,
+      "title": "الفصل 494",
+      "startByte": 1584109,
+      "endByte": 1602101,
+      "length": 17992,
+      "wordCount": 1815
+    },
+    {
+      "id": 495,
+      "number": 495,
+      "title": "الفصل 495",
+      "startByte": 1602101,
+      "endByte": 1619573,
+      "length": 17472,
+      "wordCount": 1753
+    },
+    {
+      "id": 496,
+      "number": 496,
+      "title": "الفصل 496",
+      "startByte": 1619573,
+      "endByte": 1636791,
+      "length": 17218,
+      "wordCount": 1733
+    },
+    {
+      "id": 497,
+      "number": 497,
+      "title": "الفصل 497",
+      "startByte": 1636791,
+      "endByte": 1652916,
+      "length": 16125,
+      "wordCount": 1679
+    },
+    {
+      "id": 498,
+      "number": 498,
+      "title": "الفصل 498",
+      "startByte": 1652916,
+      "endByte": 1668786,
+      "length": 15870,
+      "wordCount": 1666
+    },
+    {
+      "id": 499,
+      "number": 499,
+      "title": "الفصل 499",
+      "startByte": 1668786,
+      "endByte": 1688382,
+      "length": 19596,
+      "wordCount": 2023
+    },
+    {
+      "id": 500,
+      "number": 500,
+      "title": "الفصل 500",
+      "startByte": 1688382,
+      "endByte": 1706135,
+      "length": 17753,
+      "wordCount": 1803
+    },
+    {
+      "id": 501,
+      "number": 501,
+      "title": "الفصل 501 - خمسمائة ألف ذئب لبدأ الحرب",
+      "startByte": 1706135,
+      "endByte": 1723865,
+      "length": 17730,
+      "wordCount": 1815
+    },
+    {
+      "id": 502,
+      "number": 502,
+      "title": "الفصل 502",
+      "startByte": 1723865,
+      "endByte": 1741047,
+      "length": 17182,
+      "wordCount": 1735
+    },
+    {
+      "id": 503,
+      "number": 503,
+      "title": "الفصل 503",
+      "startByte": 1741047,
+      "endByte": 1758813,
+      "length": 17766,
+      "wordCount": 1812
+    },
+    {
+      "id": 504,
+      "number": 504,
+      "title": "الفصل 504",
+      "startByte": 1758813,
+      "endByte": 1783151,
+      "length": 24338,
+      "wordCount": 2459
+    },
+    {
+      "id": 505,
+      "number": 505,
+      "title": "الفصل 505",
+      "startByte": 1783151,
+      "endByte": 1800509,
+      "length": 17358,
+      "wordCount": 1777
+    },
+    {
+      "id": 506,
+      "number": 506,
+      "title": "الفصل 506",
+      "startByte": 1800509,
+      "endByte": 1817964,
+      "length": 17455,
+      "wordCount": 1816
+    },
+    {
+      "id": 507,
+      "number": 507,
+      "title": "الفصل 507",
+      "startByte": 1817964,
+      "endByte": 1835951,
+      "length": 17987,
+      "wordCount": 1821
+    },
+    {
+      "id": 508,
+      "number": 508,
+      "title": "الفصل 508",
+      "startByte": 1835951,
+      "endByte": 1854296,
+      "length": 18345,
+      "wordCount": 1909
+    },
+    {
+      "id": 509,
+      "number": 509,
+      "title": "الفصل 509",
+      "startByte": 1854296,
+      "endByte": 1871616,
+      "length": 17320,
+      "wordCount": 1750
+    },
+    {
+      "id": 510,
+      "number": 510,
+      "title": "الفصل 510",
+      "startByte": 1871616,
+      "endByte": 1888370,
+      "length": 16754,
+      "wordCount": 1675
+    },
+    {
+      "id": 511,
+      "number": 511,
+      "title": "الفصل 511",
+      "startByte": 1888370,
+      "endByte": 1906748,
+      "length": 18378,
+      "wordCount": 1834
+    },
+    {
+      "id": 512,
+      "number": 512,
+      "title": "الفصل 512",
+      "startByte": 1906748,
+      "endByte": 1923531,
+      "length": 16783,
+      "wordCount": 1752
+    },
+    {
+      "id": 513,
+      "number": 513,
+      "title": "الفصل 513",
+      "startByte": 1923531,
+      "endByte": 1942790,
+      "length": 19259,
+      "wordCount": 2008
+    },
+    {
+      "id": 514,
+      "number": 514,
+      "title": "الفصل 514",
+      "startByte": 1942790,
+      "endByte": 1967493,
+      "length": 24703,
+      "wordCount": 2553
+    },
+    {
+      "id": 515,
+      "number": 515,
+      "title": "الفصل 515",
+      "startByte": 1967493,
+      "endByte": 1986611,
+      "length": 19118,
+      "wordCount": 1998
+    },
+    {
+      "id": 516,
+      "number": 516,
+      "title": "الفصل 516",
+      "startByte": 1986611,
+      "endByte": 2004687,
+      "length": 18076,
+      "wordCount": 1818
+    },
+    {
+      "id": 517,
+      "number": 517,
+      "title": "الفصل 517",
+      "startByte": 2004687,
+      "endByte": 2023491,
+      "length": 18804,
+      "wordCount": 1913
+    },
+    {
+      "id": 518,
+      "number": 518,
+      "title": "الفصل 518",
+      "startByte": 2023491,
+      "endByte": 2040048,
+      "length": 16557,
+      "wordCount": 1718
+    },
+    {
+      "id": 519,
+      "number": 519,
+      "title": "الفصل 519",
+      "startByte": 2040048,
+      "endByte": 2057679,
+      "length": 17631,
+      "wordCount": 1803
+    },
+    {
+      "id": 520,
+      "number": 520,
+      "title": "الفصل 520",
+      "startByte": 2057679,
+      "endByte": 2073271,
+      "length": 15592,
+      "wordCount": 1593
+    },
+    {
+      "id": 521,
+      "number": 521,
+      "title": "الفصل 521",
+      "startByte": 2073271,
+      "endByte": 2089309,
+      "length": 16038,
+      "wordCount": 1658
+    },
+    {
+      "id": 522,
+      "number": 522,
+      "title": "الفصل 522",
+      "startByte": 2089309,
+      "endByte": 2106867,
+      "length": 17558,
+      "wordCount": 1765
+    },
+    {
+      "id": 523,
+      "number": 523,
+      "title": "الفصل 523 - تاي باي يون شنغ",
+      "startByte": 2106867,
+      "endByte": 2125690,
+      "length": 18823,
+      "wordCount": 1936
+    },
+    {
+      "id": 524,
+      "number": 524,
+      "title": "الفصل 524",
+      "startByte": 2125690,
+      "endByte": 2144820,
+      "length": 19130,
+      "wordCount": 2008
+    },
+    {
+      "id": 525,
+      "number": 525,
+      "title": "الفصل 525",
+      "startByte": 2144820,
+      "endByte": 2164933,
+      "length": 20113,
+      "wordCount": 2162
+    },
+    {
+      "id": 526,
+      "number": 526,
+      "title": "الفصل 526",
+      "startByte": 2164933,
+      "endByte": 2184136,
+      "length": 19203,
+      "wordCount": 2016
+    },
+    {
+      "id": 527,
+      "number": 527,
+      "title": "الفصل 527",
+      "startByte": 2184136,
+      "endByte": 2203890,
+      "length": 19754,
+      "wordCount": 2051
+    },
+    {
+      "id": 528,
+      "number": 528,
+      "title": "الفصل 528",
+      "startByte": 2203890,
+      "endByte": 2222083,
+      "length": 18193,
+      "wordCount": 1934
+    },
+    {
+      "id": 529,
+      "number": 529,
+      "title": "الفصل 529",
+      "startByte": 2222083,
+      "endByte": 2243264,
+      "length": 21181,
+      "wordCount": 2171
+    },
+    {
+      "id": 530,
+      "number": 530,
+      "title": "الفصل 530",
+      "startByte": 2243264,
+      "endByte": 2266955,
+      "length": 23691,
+      "wordCount": 2496
+    },
+    {
+      "id": 531,
+      "number": 531,
+      "title": "الفصل 531",
+      "startByte": 2266955,
+      "endByte": 2284657,
+      "length": 17702,
+      "wordCount": 1808
+    },
+    {
+      "id": 532,
+      "number": 532,
+      "title": "الفصل 532",
+      "startByte": 2284657,
+      "endByte": 2302262,
+      "length": 17605,
+      "wordCount": 1748
+    },
+    {
+      "id": 533,
+      "number": 533,
+      "title": "الفصل 533",
+      "startByte": 2302262,
+      "endByte": 2318900,
+      "length": 16638,
+      "wordCount": 1671
+    },
+    {
+      "id": 534,
+      "number": 534,
+      "title": "الفصل 534",
+      "startByte": 2318900,
+      "endByte": 2336889,
+      "length": 17989,
+      "wordCount": 1827
+    },
+    {
+      "id": 535,
+      "number": 535,
+      "title": "الفصل 535",
+      "startByte": 2336889,
+      "endByte": 2355111,
+      "length": 18222,
+      "wordCount": 1843
+    },
+    {
+      "id": 536,
+      "number": 536,
+      "title": "الفصل 536",
+      "startByte": 2355111,
+      "endByte": 2375854,
+      "length": 20743,
+      "wordCount": 2069
+    },
+    {
+      "id": 537,
+      "number": 537,
+      "title": "الفصل 537",
+      "startByte": 2375854,
+      "endByte": 2394425,
+      "length": 18571,
+      "wordCount": 1886
+    },
+    {
+      "id": 538,
+      "number": 538,
+      "title": "الفصل 538",
+      "startByte": 2394425,
+      "endByte": 2412228,
+      "length": 17803,
+      "wordCount": 1829
+    },
+    {
+      "id": 539,
+      "number": 539,
+      "title": "الفصل 539",
+      "startByte": 2412228,
+      "endByte": 2435172,
+      "length": 22944,
+      "wordCount": 2300
+    },
+    {
+      "id": 540,
+      "number": 540,
+      "title": "الفصل 540",
+      "startByte": 2435172,
+      "endByte": 2453491,
+      "length": 18319,
+      "wordCount": 1818
+    },
+    {
+      "id": 541,
+      "number": 541,
+      "title": "الفصل 541",
+      "startByte": 2453491,
+      "endByte": 2470737,
+      "length": 17246,
+      "wordCount": 1752
+    },
+    {
+      "id": 542,
+      "number": 542,
+      "title": "الفصل 542",
+      "startByte": 2470737,
+      "endByte": 2488561,
+      "length": 17824,
+      "wordCount": 1791
+    },
+    {
+      "id": 543,
+      "number": 543,
+      "title": "الفصل 543",
+      "startByte": 2488561,
+      "endByte": 2509802,
+      "length": 21241,
+      "wordCount": 2196
+    },
+    {
+      "id": 544,
+      "number": 544,
+      "title": "الفصل 544",
+      "startByte": 2509802,
+      "endByte": 2529288,
+      "length": 19486,
+      "wordCount": 2030
+    },
+    {
+      "id": 545,
+      "number": 545,
+      "title": "الفصل 545",
+      "startByte": 2529288,
+      "endByte": 2547615,
+      "length": 18327,
+      "wordCount": 1854
+    },
+    {
+      "id": 546,
+      "number": 546,
+      "title": "الفصل 546",
+      "startByte": 2547615,
+      "endByte": 2566116,
+      "length": 18501,
+      "wordCount": 1834
+    },
+    {
+      "id": 547,
+      "number": 547,
+      "title": "الفصل 547",
+      "startByte": 2566116,
+      "endByte": 2581795,
+      "length": 15679,
+      "wordCount": 1561
+    },
+    {
+      "id": 548,
+      "number": 548,
+      "title": "الفصل 548",
+      "startByte": 2581795,
+      "endByte": 2602183,
+      "length": 20388,
+      "wordCount": 2012
+    },
+    {
+      "id": 549,
+      "number": 549,
+      "title": "الفصل 549",
+      "startByte": 2602183,
+      "endByte": 2619354,
+      "length": 17171,
+      "wordCount": 1650
+    },
+    {
+      "id": 550,
+      "number": 550,
+      "title": "الفصل 550",
+      "startByte": 2619354,
+      "endByte": 2639308,
+      "length": 19954,
+      "wordCount": 2029
+    },
+    {
+      "id": 551,
+      "number": 551,
+      "title": "الفصل 551",
+      "startByte": 2639308,
+      "endByte": 2656186,
+      "length": 16878,
+      "wordCount": 1729
+    },
+    {
+      "id": 552,
+      "number": 552,
+      "title": "الفصل 552",
+      "startByte": 2656186,
+      "endByte": 2675548,
+      "length": 19362,
+      "wordCount": 1916
+    },
+    {
+      "id": 553,
+      "number": 553,
+      "title": "الفصل 553",
+      "startByte": 2675548,
+      "endByte": 2693773,
+      "length": 18225,
+      "wordCount": 1744
+    },
+    {
+      "id": 554,
+      "number": 554,
+      "title": "الفصل 554",
+      "startByte": 2693773,
+      "endByte": 2712886,
+      "length": 19113,
+      "wordCount": 1875
+    },
+    {
+      "id": 555,
+      "number": 555,
+      "title": "الفصل 555",
+      "startByte": 2712886,
+      "endByte": 2729519,
+      "length": 16633,
+      "wordCount": 1653
+    },
+    {
+      "id": 556,
+      "number": 556,
+      "title": "الفصل 556",
+      "startByte": 2729519,
+      "endByte": 2748692,
+      "length": 19173,
+      "wordCount": 1967
+    },
+    {
+      "id": 557,
+      "number": 557,
+      "title": "الفصل 557",
+      "startByte": 2748692,
+      "endByte": 2766950,
+      "length": 18258,
+      "wordCount": 1794
+    },
+    {
+      "id": 558,
+      "number": 558,
+      "title": "الفصل 558",
+      "startByte": 2766950,
+      "endByte": 2786388,
+      "length": 19438,
+      "wordCount": 1871
+    },
+    {
+      "id": 559,
+      "number": 559,
+      "title": "الفصل 559",
+      "startByte": 2786388,
+      "endByte": 2803627,
+      "length": 17239,
+      "wordCount": 1704
+    },
+    {
+      "id": 560,
+      "number": 560,
+      "title": "الفصل 560",
+      "startByte": 2803627,
+      "endByte": 2823583,
+      "length": 19956,
+      "wordCount": 1994
+    },
+    {
+      "id": 561,
+      "number": 561,
+      "title": "الفصل 561",
+      "startByte": 2823583,
+      "endByte": 2843065,
+      "length": 19482,
+      "wordCount": 1895
+    },
+    {
+      "id": 562,
+      "number": 562,
+      "title": "الفصل 562",
+      "startByte": 2843065,
+      "endByte": 2861286,
+      "length": 18221,
+      "wordCount": 1823
+    },
+    {
+      "id": 563,
+      "number": 563,
+      "title": "الفصل 563",
+      "startByte": 2861286,
+      "endByte": 2880255,
+      "length": 18969,
+      "wordCount": 1936
+    },
+    {
+      "id": 564,
+      "number": 564,
+      "title": "الفصل 564",
+      "startByte": 2880255,
+      "endByte": 2896783,
+      "length": 16528,
+      "wordCount": 1682
+    },
+    {
+      "id": 565,
+      "number": 565,
+      "title": "الفصل 565",
+      "startByte": 2896783,
+      "endByte": 2915118,
+      "length": 18335,
+      "wordCount": 1860
+    },
+    {
+      "id": 566,
+      "number": 566,
+      "title": "الفصل 566",
+      "startByte": 2915118,
+      "endByte": 2933652,
+      "length": 18534,
+      "wordCount": 1880
+    },
+    {
+      "id": 567,
+      "number": 567,
+      "title": "الفصل 567",
+      "startByte": 2933652,
+      "endByte": 2970766,
+      "length": 37114,
+      "wordCount": 3670
+    },
+    {
+      "id": 568,
+      "number": 568,
+      "title": "الفصل 568",
+      "startByte": 2970766,
+      "endByte": 2991636,
+      "length": 20870,
+      "wordCount": 2141
+    },
+    {
+      "id": 569,
+      "number": 569,
+      "title": "الفصل 569",
+      "startByte": 2991636,
+      "endByte": 3007377,
+      "length": 15741,
+      "wordCount": 1611
+    },
+    {
+      "id": 570,
+      "number": 570,
+      "title": "الفصل 570",
+      "startByte": 3007377,
+      "endByte": 3024993,
+      "length": 17616,
+      "wordCount": 1759
+    },
+    {
+      "id": 571,
+      "number": 571,
+      "title": "الفصل 571",
+      "startByte": 3024993,
+      "endByte": 3043748,
+      "length": 18755,
+      "wordCount": 1866
+    },
+    {
+      "id": 572,
+      "number": 572,
+      "title": "الفصل 572",
+      "startByte": 3043748,
+      "endByte": 3063314,
+      "length": 19566,
+      "wordCount": 2005
+    },
+    {
+      "id": 573,
+      "number": 573,
+      "title": "الفصل 573",
+      "startByte": 3063314,
+      "endByte": 3081993,
+      "length": 18679,
+      "wordCount": 1887
+    },
+    {
+      "id": 574,
+      "number": 574,
+      "title": "الفصل 574",
+      "startByte": 3081993,
+      "endByte": 3102572,
+      "length": 20579,
+      "wordCount": 2085
+    },
+    {
+      "id": 575,
+      "number": 575,
+      "title": "الفصل 575",
+      "startByte": 3102572,
+      "endByte": 3123213,
+      "length": 20641,
+      "wordCount": 2093
+    },
+    {
+      "id": 576,
+      "number": 576,
+      "title": "الفصل 576",
+      "startByte": 3123213,
+      "endByte": 3142427,
+      "length": 19214,
+      "wordCount": 1954
+    },
+    {
+      "id": 577,
+      "number": 577,
+      "title": "الفصل 577",
+      "startByte": 3142427,
+      "endByte": 3160049,
+      "length": 17622,
+      "wordCount": 1765
+    },
+    {
+      "id": 578,
+      "number": 578,
+      "title": "الفصل 578",
+      "startByte": 3160049,
+      "endByte": 3177505,
+      "length": 17456,
+      "wordCount": 1822
+    },
+    {
+      "id": 579,
+      "number": 579,
+      "title": "الفصل 579",
+      "startByte": 3177505,
+      "endByte": 3196305,
+      "length": 18800,
+      "wordCount": 1895
+    },
+    {
+      "id": 580,
+      "number": 580,
+      "title": "الفصل 580",
+      "startByte": 3196305,
+      "endByte": 3218182,
+      "length": 21877,
+      "wordCount": 2152
+    },
+    {
+      "id": 581,
+      "number": 581,
+      "title": "الفصل 581",
+      "startByte": 3218182,
+      "endByte": 3235810,
+      "length": 17628,
+      "wordCount": 1753
+    },
+    {
+      "id": 582,
+      "number": 582,
+      "title": "الفصل 582",
+      "startByte": 3235810,
+      "endByte": 3254324,
+      "length": 18514,
+      "wordCount": 1860
+    },
+    {
+      "id": 583,
+      "number": 583,
+      "title": "الفصل 583",
+      "startByte": 3254324,
+      "endByte": 3277907,
+      "length": 23583,
+      "wordCount": 2395
+    },
+    {
+      "id": 584,
+      "number": 584,
+      "title": "الفصل 584",
+      "startByte": 3277907,
+      "endByte": 3297453,
+      "length": 19546,
+      "wordCount": 2001
+    },
+    {
+      "id": 585,
+      "number": 585,
+      "title": "الفصل 585",
+      "startByte": 3297453,
+      "endByte": 3317100,
+      "length": 19647,
+      "wordCount": 1976
+    },
+    {
+      "id": 586,
+      "number": 586,
+      "title": "الفصل 586",
+      "startByte": 3317100,
+      "endByte": 3336016,
+      "length": 18916,
+      "wordCount": 1931
+    },
+    {
+      "id": 587,
+      "number": 587,
+      "title": "الفصل 587",
+      "startByte": 3336016,
+      "endByte": 3357933,
+      "length": 21917,
+      "wordCount": 2213
+    },
+    {
+      "id": 588,
+      "number": 588,
+      "title": "الفصل 588",
+      "startByte": 3357933,
+      "endByte": 3375701,
+      "length": 17768,
+      "wordCount": 1810
+    },
+    {
+      "id": 589,
+      "number": 589,
+      "title": "الفصل 589",
+      "startByte": 3375701,
+      "endByte": 3393747,
+      "length": 18046,
+      "wordCount": 1859
+    },
+    {
+      "id": 590,
+      "number": 590,
+      "title": "الفصل 590",
+      "startByte": 3393747,
+      "endByte": 3410846,
+      "length": 17099,
+      "wordCount": 1774
+    },
+    {
+      "id": 591,
+      "number": 591,
+      "title": "الفصل 591",
+      "startByte": 3410846,
+      "endByte": 3451521,
+      "length": 40675,
+      "wordCount": 4180
+    },
+    {
+      "id": 592,
+      "number": 592,
+      "title": "الفصل 592",
+      "startByte": 3451521,
+      "endByte": 3479439,
+      "length": 27918,
+      "wordCount": 2912
+    },
+    {
+      "id": 593,
+      "number": 593,
+      "title": "الفصل 593",
+      "startByte": 3479439,
+      "endByte": 3500355,
+      "length": 20916,
+      "wordCount": 2093
+    },
+    {
+      "id": 594,
+      "number": 594,
+      "title": "الفصل 594",
+      "startByte": 3500355,
+      "endByte": 3519569,
+      "length": 19214,
+      "wordCount": 1916
+    },
+    {
+      "id": 595,
+      "number": 595,
+      "title": "الفصل 595",
+      "startByte": 3519569,
+      "endByte": 3539279,
+      "length": 19710,
+      "wordCount": 1955
+    },
+    {
+      "id": 596,
+      "number": 596,
+      "title": "الفصل 596",
+      "startByte": 3539279,
+      "endByte": 3557521,
+      "length": 18242,
+      "wordCount": 1831
+    },
+    {
+      "id": 597,
+      "number": 597,
+      "title": "الفصل 597",
+      "startByte": 3557521,
+      "endByte": 3578307,
+      "length": 20786,
+      "wordCount": 2046
+    },
+    {
+      "id": 598,
+      "number": 598,
+      "title": "الفصل 598",
+      "startByte": 3578307,
+      "endByte": 3599277,
+      "length": 20970,
+      "wordCount": 2061
+    },
+    {
+      "id": 599,
+      "number": 599,
+      "title": "الفصل 599",
+      "startByte": 3599277,
+      "endByte": 3619434,
+      "length": 20157,
+      "wordCount": 1977
+    },
+    {
+      "id": 600,
+      "number": 600,
+      "title": "الفصل 600",
+      "startByte": 3619434,
+      "endByte": 3639326,
+      "length": 19892,
+      "wordCount": 1994
+    },
+    {
+      "id": 601,
+      "number": 601,
+      "title": "الفصل 601",
+      "startByte": 3639326,
+      "endByte": 3658851,
+      "length": 19525,
+      "wordCount": 1988
+    },
+    {
+      "id": 602,
+      "number": 602,
+      "title": "الفصل 602",
+      "startByte": 3658851,
+      "endByte": 3678509,
+      "length": 19658,
+      "wordCount": 1923
+    },
+    {
+      "id": 603,
+      "number": 603,
+      "title": "الفصل 603",
+      "startByte": 3678509,
+      "endByte": 3697239,
+      "length": 18730,
+      "wordCount": 1842
+    },
+    {
+      "id": 604,
+      "number": 604,
+      "title": "الفصل 604",
+      "startByte": 3697239,
+      "endByte": 3715275,
+      "length": 18036,
+      "wordCount": 1839
+    },
+    {
+      "id": 605,
+      "number": 605,
+      "title": "الفصل 605",
+      "startByte": 3715275,
+      "endByte": 3747423,
+      "length": 32148,
+      "wordCount": 3328
+    },
+    {
+      "id": 606,
+      "number": 606,
+      "title": "الفصل 606",
+      "startByte": 3747423,
+      "endByte": 3765647,
+      "length": 18224,
+      "wordCount": 1832
+    },
+    {
+      "id": 607,
+      "number": 607,
+      "title": "الفصل 607",
+      "startByte": 3765647,
+      "endByte": 3786084,
+      "length": 20437,
+      "wordCount": 1997
+    },
+    {
+      "id": 608,
+      "number": 608,
+      "title": "الفصل 608",
+      "startByte": 3786084,
+      "endByte": 3806981,
+      "length": 20897,
+      "wordCount": 2049
+    },
+    {
+      "id": 609,
+      "number": 609,
+      "title": "الفصل 609",
+      "startByte": 3806981,
+      "endByte": 3831132,
+      "length": 24151,
+      "wordCount": 2422
+    },
+    {
+      "id": 610,
+      "number": 610,
+      "title": "الفصل 610",
+      "startByte": 3831132,
+      "endByte": 3850152,
+      "length": 19020,
+      "wordCount": 1895
+    },
+    {
+      "id": 611,
+      "number": 611,
+      "title": "الفصل 611",
+      "startByte": 3850152,
+      "endByte": 3869273,
+      "length": 19121,
+      "wordCount": 1972
+    },
+    {
+      "id": 612,
+      "number": 612,
+      "title": "الفصل 612",
+      "startByte": 3869273,
+      "endByte": 3890356,
+      "length": 21083,
+      "wordCount": 1999
+    },
+    {
+      "id": 613,
+      "number": 613,
+      "title": "الفصل 613",
+      "startByte": 3890356,
+      "endByte": 3908131,
+      "length": 17775,
+      "wordCount": 1709
+    },
+    {
+      "id": 614,
+      "number": 614,
+      "title": "الفصل 614",
+      "startByte": 3908131,
+      "endByte": 3925351,
+      "length": 17220,
+      "wordCount": 1739
+    },
+    {
+      "id": 615,
+      "number": 615,
+      "title": "الفصل 615",
+      "startByte": 3925351,
+      "endByte": 3951222,
+      "length": 25871,
+      "wordCount": 2652
+    },
+    {
+      "id": 616,
+      "number": 616,
+      "title": "الفصل 616",
+      "startByte": 3951222,
+      "endByte": 3979333,
+      "length": 28111,
+      "wordCount": 2917
+    },
+    {
+      "id": 617,
+      "number": 617,
+      "title": "الفصل 617",
+      "startByte": 3979333,
+      "endByte": 3997233,
+      "length": 17900,
+      "wordCount": 1860
+    },
+    {
+      "id": 618,
+      "number": 618,
+      "title": "الفصل 618",
+      "startByte": 3997233,
+      "endByte": 4016206,
+      "length": 18973,
+      "wordCount": 1951
+    },
+    {
+      "id": 619,
+      "number": 619,
+      "title": "الفصل 619",
+      "startByte": 4016206,
+      "endByte": 4034328,
+      "length": 18122,
+      "wordCount": 1819
+    },
+    {
+      "id": 620,
+      "number": 620,
+      "title": "الفصل 620",
+      "startByte": 4034328,
+      "endByte": 4051509,
+      "length": 17181,
+      "wordCount": 1762
+    },
+    {
+      "id": 621,
+      "number": 621,
+      "title": "الفصل 621",
+      "startByte": 4051509,
+      "endByte": 4075298,
+      "length": 23789,
+      "wordCount": 2376
+    },
+    {
+      "id": 622,
+      "number": 622,
+      "title": "الفصل 622",
+      "startByte": 4075298,
+      "endByte": 4100235,
+      "length": 24937,
+      "wordCount": 2462
+    },
+    {
+      "id": 623,
+      "number": 623,
+      "title": "الفصل 623",
+      "startByte": 4100235,
+      "endByte": 4117562,
+      "length": 17327,
+      "wordCount": 1679
+    },
+    {
+      "id": 624,
+      "number": 624,
+      "title": "الفصل 624",
+      "startByte": 4117562,
+      "endByte": 4135684,
+      "length": 18122,
+      "wordCount": 1768
+    },
+    {
+      "id": 625,
+      "number": 625,
+      "title": "الفصل 625",
+      "startByte": 4135684,
+      "endByte": 4158276,
+      "length": 22592,
+      "wordCount": 2224
+    },
+    {
+      "id": 626,
+      "number": 626,
+      "title": "الفصل 626",
+      "startByte": 4158276,
+      "endByte": 4180967,
+      "length": 22691,
+      "wordCount": 2247
+    },
+    {
+      "id": 627,
+      "number": 627,
+      "title": "الفصل 627",
+      "startByte": 4180967,
+      "endByte": 4199977,
+      "length": 19010,
+      "wordCount": 1850
+    },
+    {
+      "id": 628,
+      "number": 628,
+      "title": "الفصل 628",
+      "startByte": 4199977,
+      "endByte": 4219851,
+      "length": 19874,
+      "wordCount": 1945
+    },
+    {
+      "id": 629,
+      "number": 629,
+      "title": "الفصل 629",
+      "startByte": 4219851,
+      "endByte": 4239580,
+      "length": 19729,
+      "wordCount": 1927
+    },
+    {
+      "id": 630,
+      "number": 630,
+      "title": "الفصل 630",
+      "startByte": 4239580,
+      "endByte": 4257101,
+      "length": 17521,
+      "wordCount": 1730
+    },
+    {
+      "id": 631,
+      "number": 631,
+      "title": "الفصل 631",
+      "startByte": 4257101,
+      "endByte": 4275904,
+      "length": 18803,
+      "wordCount": 1889
+    },
+    {
+      "id": 632,
+      "number": 632,
+      "title": "الفصل 632",
+      "startByte": 4275904,
+      "endByte": 4295136,
+      "length": 19232,
+      "wordCount": 1948
+    },
+    {
+      "id": 633,
+      "number": 633,
+      "title": "الفصل 633",
+      "startByte": 4295136,
+      "endByte": 4314023,
+      "length": 18887,
+      "wordCount": 1904
+    },
+    {
+      "id": 634,
+      "number": 634,
+      "title": "الفصل 634",
+      "startByte": 4314023,
+      "endByte": 4332554,
+      "length": 18531,
+      "wordCount": 1857
+    },
+    {
+      "id": 635,
+      "number": 635,
+      "title": "الفصل 635",
+      "startByte": 4332554,
+      "endByte": 4352941,
+      "length": 20387,
+      "wordCount": 1998
+    },
+    {
+      "id": 636,
+      "number": 636,
+      "title": "الفصل 636",
+      "startByte": 4352941,
+      "endByte": 4373516,
+      "length": 20575,
+      "wordCount": 2149
+    },
+    {
+      "id": 637,
+      "number": 637,
+      "title": "الفصل 637",
+      "startByte": 4373516,
+      "endByte": 4392834,
+      "length": 19318,
+      "wordCount": 1903
+    },
+    {
+      "id": 638,
+      "number": 638,
+      "title": "الفصل 638",
+      "startByte": 4392834,
+      "endByte": 4412036,
+      "length": 19202,
+      "wordCount": 1858
+    },
+    {
+      "id": 639,
+      "number": 639,
+      "title": "الفصل 639",
+      "startByte": 4412036,
+      "endByte": 4429400,
+      "length": 17364,
+      "wordCount": 1751
+    },
+    {
+      "id": 640,
+      "number": 640,
+      "title": "الفصل 640 - فانغ يوان ضد إرادة الشمس العملاقة (1)",
+      "startByte": 4429400,
+      "endByte": 4448146,
+      "length": 18746,
+      "wordCount": 1871
+    },
+    {
+      "id": 641,
+      "number": 641,
+      "title": "الفصل 641",
+      "startByte": 4448146,
+      "endByte": 4466623,
+      "length": 18477,
+      "wordCount": 1816
+    },
+    {
+      "id": 642,
+      "number": 642,
+      "title": "الفصل 642",
+      "startByte": 4466623,
+      "endByte": 4485581,
+      "length": 18958,
+      "wordCount": 1840
+    },
+    {
+      "id": 643,
+      "number": 643,
+      "title": "الفصل 643",
+      "startByte": 4485581,
+      "endByte": 4502351,
+      "length": 16770,
+      "wordCount": 1645
+    },
+    {
+      "id": 644,
+      "number": 644,
+      "title": "الفصل 644",
+      "startByte": 4502351,
+      "endByte": 4520078,
+      "length": 17727,
+      "wordCount": 1793
+    },
+    {
+      "id": 645,
+      "number": 645,
+      "title": "الفصل 645",
+      "startByte": 4520078,
+      "endByte": 4537711,
+      "length": 17633,
+      "wordCount": 1770
+    },
+    {
+      "id": 646,
+      "number": 646,
+      "title": "الفصل 646 - طريق الحياة",
+      "startByte": 4537711,
+      "endByte": 4554319,
+      "length": 16608,
+      "wordCount": 1669
+    },
+    {
+      "id": 647,
+      "number": 647,
+      "title": "الفصل 647 - الجواب موجود في النفس!",
+      "startByte": 4554319,
+      "endByte": 4575917,
+      "length": 21598,
+      "wordCount": 2168
+    },
+    {
+      "id": 648,
+      "number": 648,
+      "title": "الفصل 648 - شرسة وطموحة",
+      "startByte": 4575917,
+      "endByte": 4594725,
+      "length": 18808,
+      "wordCount": 1873
+    },
+    {
+      "id": 649,
+      "number": 649,
+      "title": "الفصل 649 - الشياطين التوأم",
+      "startByte": 4594725,
+      "endByte": 4615198,
+      "length": 20473,
+      "wordCount": 2073
+    }
+  ]
+}
