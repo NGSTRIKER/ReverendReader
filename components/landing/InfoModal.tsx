@@ -188,7 +188,7 @@ export function InfoModal({ isOpen, onClose }: InfoModalProps) {
                 <div className="rounded-xl border border-line p-3.5 bg-paper space-y-1">
                   <h4 className="text-xs font-semibold text-ink">Reading Comfort &amp; Typography</h4>
                   <p className="text-xs text-muted">
-                    Use the bottom bar on mobile or top bar on desktop to switch between English and Chinese editions, change reading paper surfaces, adjust text size, or enable OpenDyslexic font.
+                    Use the bottom bar on mobile or top bar on desktop to switch between English, Chinese, and Arabic editions, change reading paper surfaces, adjust text size, or enable OpenDyslexic font.
                   </p>
                 </div>
 

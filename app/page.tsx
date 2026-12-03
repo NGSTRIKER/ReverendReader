@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     absolute: "Read Reverend Insanity (RI) Online Free — All 2,334 Chapters",
   },
   description:
-    "Read Reverend Insanity (RI / Gu Zhenren / 蛊真人) online free. Best ad-free web novel reader for all 2,334 chapters in English & Chinese raw, with bookmarks and EPUB download.",
+    "Read Reverend Insanity (RI / Gu Zhenren / 蛊真人) online free. Best ad-free web novel reader for English & Chinese raw (2,334 chapters) plus Arabic translation (466 chapters), with bookmarks and EPUB download.",
   keywords: SEO_KEYWORDS,
   alternates: {
     canonical: "/",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Read Reverend Insanity (RI) Online Free — All 2,334 Chapters",
     description:
-      "Free, ad-free online reader for Gu Zhenren's Reverend Insanity (蛊真人). All 2,334 chapters in English and Chinese raw, customizable typography, and offline EPUB downloads.",
+      "Free, ad-free online reader for Gu Zhenren's Reverend Insanity (蛊真人). English & Chinese raw (2,334 chapters) plus Arabic translation (466 chapters), customizable typography, and offline EPUB downloads.",
     url: "/",
     siteName: SITE_NAME,
     type: "website",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Read Reverend Insanity (RI) Online Free — All 2,334 Chapters",
     description:
-      "Best ad-free reader for Reverend Insanity (RI / Gu Zhenren): all 2,334 chapters online free in English & Chinese raw, plus EPUB downloads.",
+      "Best ad-free reader for Reverend Insanity (RI / Gu Zhenren): English & Chinese raw (2,334 chapters), Arabic translation (466 chapters), plus EPUB downloads.",
     images: ["/opengraph-image"],
   },
 };

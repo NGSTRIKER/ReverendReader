@@ -52,8 +52,8 @@ export function ReaderHighlightsAndFaq() {
               Reverend Reader is built to be the best quiet, ad-free place to read{" "}
               <strong className="font-semibold text-ink">Reverend Insanity (RI)</strong> online.
               Every chapter—from Chapter 1 on Mount Qing Mao to Chapter 2,334—loads instantly in
-              your browser in both the complete English translation and the original Chinese raw (
-              <em>Gu Zhenren</em> / 蛊真人).
+              your browser in the complete English translation, the original Chinese raw (
+              <em>Gu Zhenren</em> / 蛊真人), and the Arabic translation (466 chapters).
             </p>
 
             <p className="max-w-[65ch] text-sm sm:text-base leading-[1.75] text-muted">
