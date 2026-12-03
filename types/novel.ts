@@ -1,4 +1,4 @@
-export type NovelEdition = "en" | "zh";
+export type NovelEdition = "en" | "zh" | "ar";
 
 export interface ChapterMetadata {
   id: number;
@@ -19,6 +19,8 @@ export interface ManifestData {
   totalWords: number;
   totalBytes: number;
   generatedAt: string;
+  volume?: number;
+  chapterRange?: { start: number; end: number };
   chapters: ChapterMetadata[];
 }
 

@@ -146,16 +146,28 @@ export function ChapterSelectorModal({
     });
   };
 
+  const minChapterNum = useMemo(
+    () => (chapters.length > 0 ? chapters[0].number : 1),
+    [chapters]
+  );
+  const maxChapterNum = useMemo(
+    () => (chapters.length > 0 ? chapters[chapters.length - 1].number : 2334),
+    [chapters]
+  );
+
   const handleJump = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = jumpInput.trim();
     const num = parseInt(trimmed, 10);
-    if (!trimmed || isNaN(num) || num < 1 || num > chapters.length) {
-      setJumpError(`Enter a chapter number between 1 and ${chapters.length.toLocaleString()}.`);
+    const matchedChapter = chapters.find((c) => c.number === num);
+    if (!trimmed || isNaN(num) || !matchedChapter) {
+      setJumpError(
+        `Enter a chapter number between ${minChapterNum.toLocaleString()} and ${maxChapterNum.toLocaleString()}.`
+      );
       return;
     }
     setJumpError(null);
-    onSelectChapter(num);
+    onSelectChapter(matchedChapter.id);
     onClose();
   };
 
@@ -271,8 +283,8 @@ export function ChapterSelectorModal({
                 <form onSubmit={handleJump} className="flex gap-2 sm:col-span-5" noValidate>
                   <input
                     type="number"
-                    min={1}
-                    max={chapters.length}
+                    min={minChapterNum}
+                    max={maxChapterNum}
                     placeholder="Jump to #"
                     aria-label="Jump to chapter number"
                     value={jumpInput}
@@ -312,7 +324,9 @@ export function ChapterSelectorModal({
                   className="flex items-center gap-1.5 overflow-x-auto pb-0.5"
                   aria-label="Scroll index by book"
                 >
-                  {BOOK_JUMPS.filter((b) => b.start <= chapters.length).map((book) => (
+                  {BOOK_JUMPS.filter(
+                    (b) => b.start >= minChapterNum && b.start <= maxChapterNum
+                  ).map((book) => (
                     <button
                       key={book.start}
                       type="button"
@@ -375,6 +389,7 @@ export function ChapterSelectorModal({
                               {chapter.number.toString().padStart(4, "0")}
                             </span>
                             <span
+                              dir="auto"
                               className={`truncate font-serif text-[15px] sm:text-base ${
                                 isCurrent ? "text-accent font-semibold" : "text-ink"
                               }`}

@@ -49,11 +49,27 @@ const SURFACE_WRAPPER_CLASSES: Record<string, string> = {
 function splitChapterHeading(
   number: number,
   rawTitle: string,
-  isZh: boolean
+  edition: NovelEdition
 ): {
   kicker: string;
   headline: string;
 } {
+  const isZh = edition === "zh";
+  const isAr = edition === "ar";
+  if (isAr) {
+    const cleanedAr = rawTitle.replace(/^الفصل\s+\d+\s*(?:[-:]\s*)?/i, "").trim();
+    if (cleanedAr) {
+      return {
+        kicker: `الفصل ${number}`,
+        headline: cleanedAr,
+      };
+    }
+    return {
+      kicker: "القس المجنون",
+      headline: rawTitle || `الفصل ${number}`,
+    };
+  }
+
   const cleaned = rawTitle.replace(/^Chapter\s+\d+\s*[-:]\s*/i, "").trim();
   if (cleaned && cleaned.toLowerCase() !== `chapter ${number}`) {
     return {
@@ -85,6 +101,9 @@ export const ChapterContent = React.memo(function ChapterContent({
   activeWord = null,
 }: ChapterContentProps) {
   const isZh = edition === "zh";
+  const isAr = edition === "ar";
+  const proseLang = isAr ? "ar" : isZh ? "zh-Hans" : "en";
+  const proseDir = isAr ? "rtl" : "ltr";
   const activeSentenceRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
@@ -106,7 +125,7 @@ export const ChapterContent = React.memo(function ChapterContent({
 
   const isFullWidth = settings.maxWidth >= 9999;
   const maxWidthStyle = isFullWidth ? "100%" : `min(100%, ${settings.maxWidth}px)`;
-  const { kicker, headline } = splitChapterHeading(chapter.number, chapter.title, isZh);
+  const { kicker, headline } = splitChapterHeading(chapter.number, chapter.title, edition);
 
   const effectiveSurface = settings.surfaceTheme || "matte-terminal";
   const isDefaultSurface = effectiveSurface === "matte-terminal";
@@ -132,7 +151,12 @@ export const ChapterContent = React.memo(function ChapterContent({
 
   const fontClass = getReaderFontClass(settings.font);
 
-  const alignmentClass = settings.textAlign === "justify" ? "text-justify" : "text-left";
+  const alignmentClass =
+    settings.textAlign === "justify"
+      ? "text-justify"
+      : isAr
+        ? "text-right"
+        : "text-left";
 
   return (
     <article
@@ -145,20 +169,28 @@ export const ChapterContent = React.memo(function ChapterContent({
       } ${themeClass}`}
     >
       {/* Editorial Chapter Header */}
-      <header className="mb-7 sm:mb-10 border-b border-line pb-5 sm:pb-6">
+      <header dir={proseDir} lang={proseLang} className="mb-7 sm:mb-10 border-b border-line pb-5 sm:pb-6">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-muted mb-2.5">
           <span className={`uppercase tracking-[0.14em] text-accent font-semibold ${kicker === "Reverend Insanity" ? "font-times" : ""}`}>
             {kicker}
           </span>
           <div className="flex items-center gap-2 tnum">
-            <span>{isZh ? `第 ${chapter.number} 节` : `Ch. ${chapter.number}`}</span>
+            <span>
+              {isZh
+                ? `第 ${chapter.number} 节`
+                : isAr
+                  ? `الفصل ${chapter.number}`
+                  : `Ch. ${chapter.number}`}
+            </span>
             {chapter.wordCount > 0 && (
               <>
                 <span aria-hidden="true">·</span>
                 <span>
                   {isZh
                     ? `${chapter.wordCount.toLocaleString()} 字`
-                    : `${chapter.wordCount.toLocaleString()} words`}
+                    : isAr
+                      ? `${chapter.wordCount.toLocaleString()} كلمة`
+                      : `${chapter.wordCount.toLocaleString()} words`}
                 </span>
               </>
             )}
@@ -166,8 +198,8 @@ export const ChapterContent = React.memo(function ChapterContent({
         </div>
 
         <h1
-          lang={isZh ? "zh-Hans" : "en"}
-          className="text-2xl sm:text-3xl md:text-[2.25rem] font-bold tracking-tight leading-[1.25] text-ink font-serif break-words"
+          lang={proseLang}
+          className="text-2xl sm:text-3xl md:text-[2.25rem] font-bold tracking-tight leading-[1.3] text-ink font-serif break-words"
         >
           {headline}
         </h1>
@@ -199,7 +231,9 @@ export const ChapterContent = React.memo(function ChapterContent({
                 className="btn-primary min-h-[44px] text-xs px-4 py-2 rounded-xl flex items-center gap-1.5"
               >
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{isZh ? "重试加载本节" : "Retry loading chapter"}</span>
+                <span>
+                  {isZh ? "重试加载本节" : isAr ? "إعادة تحميل الفصل" : "Retry loading chapter"}
+                </span>
               </button>
             </div>
           </div>
@@ -209,26 +243,29 @@ export const ChapterContent = React.memo(function ChapterContent({
       {/* Empty Content Fallback */}
       {!loading && !error && paragraphs.length === 0 && (
         <div className="my-8 rounded-2xl border border-line bg-sunken p-6 text-center font-sans">
-          <p className="text-sm text-muted mb-4">
-            {isZh
-              ? "本节正文暂未加载，请重试或切换阅读版本。"
-              : "This chapter has no readable text right now. Try reloading or switching editions."}
-          </p>
-          <button
-            type="button"
-            onClick={onRetry}
-            className="btn-quiet min-h-[44px] text-xs px-4 py-2 rounded-xl inline-flex items-center gap-1.5"
-          >
-            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{isZh ? "重新加载" : "Reload chapter"}</span>
-          </button>
+            <p className="text-sm text-muted mb-4">
+              {isZh
+                ? "本节正文暂未加载，请重试或切换阅读版本。"
+                : isAr
+                  ? "لم يتم تحميل نص هذا الفصل بعد. أعد المحاولة أو بدّل نسخة القراءة."
+                  : "This chapter has no readable text right now. Try reloading or switching editions."}
+            </p>
+            <button
+              type="button"
+              onClick={onRetry}
+              className="btn-quiet min-h-[44px] text-xs px-4 py-2 rounded-xl inline-flex items-center gap-1.5"
+            >
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{isZh ? "重新加载" : isAr ? "إعادة التحميل" : "Reload chapter"}</span>
+            </button>
         </div>
       )}
 
       {/* Chapter Prose */}
       {!loading && !error && paragraphs.length > 0 && (
         <div
-          lang={isZh ? "zh-Hans" : "en"}
+          dir={proseDir}
+          lang={proseLang}
           className={`reader-content ${fontClass} ${alignmentClass} break-words text-ink`}
           style={{
             color: effectiveFontColor,
@@ -290,8 +327,10 @@ export const ChapterContent = React.memo(function ChapterContent({
           >
             <ChevronLeft className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
             <span className="truncate">
-              <span className="sm:hidden">{isZh ? "上节" : "Prev"}</span>
-              <span className="hidden sm:inline">{isZh ? "上一节" : "Previous Chapter"}</span>
+              <span className="sm:hidden">{isZh ? "上节" : isAr ? "السابق" : "Prev"}</span>
+              <span className="hidden sm:inline">
+                {isZh ? "上一节" : isAr ? "الفصل السابق" : "Previous Chapter"}
+              </span>
             </span>
           </button>
 
@@ -301,11 +340,15 @@ export const ChapterContent = React.memo(function ChapterContent({
               onClick={onOpenToc}
               className="btn-quiet min-h-[44px] py-2.5 px-3 sm:px-4 rounded-xl flex items-center justify-center gap-1.5 text-xs font-semibold"
             >
-              <span>{isZh ? "目录" : "Chapters"}</span>
+              <span>{isZh ? "目录" : isAr ? "الفهارس" : "Chapters"}</span>
             </button>
           ) : (
             <span className="text-center text-xs text-muted tnum">
-              {isZh ? `第 ${chapter.number} 节` : `Ch. ${chapter.number}`}
+              {isZh
+                ? `第 ${chapter.number} 节`
+                : isAr
+                  ? `فصل ${chapter.number}`
+                  : `Ch. ${chapter.number}`}
             </span>
           )}
 
@@ -316,8 +359,10 @@ export const ChapterContent = React.memo(function ChapterContent({
             className="btn-primary min-h-[44px] py-2.5 px-3 sm:px-5 rounded-xl flex items-center justify-center gap-1.5 text-xs font-semibold"
           >
             <span className="truncate">
-              <span className="sm:hidden">{isZh ? "下节" : "Next"}</span>
-              <span className="hidden sm:inline">{isZh ? "下一节" : "Next Chapter"}</span>
+              <span className="sm:hidden">{isZh ? "下节" : isAr ? "التالي" : "Next"}</span>
+              <span className="hidden sm:inline">
+                {isZh ? "下一节" : isAr ? "الفصل التالي" : "Next Chapter"}
+              </span>
             </span>
             <ChevronRight className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
           </button>

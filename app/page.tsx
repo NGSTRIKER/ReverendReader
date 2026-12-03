@@ -7,13 +7,14 @@ import { SynopsisSection } from "@/components/landing/SynopsisSection";
 import { ReaderHighlightsAndFaq } from "@/components/landing/ReaderHighlightsAndFaq";
 import { Footer } from "@/components/landing/Footer";
 import { SEO_KEYWORDS, SITE_NAME, SITE_URL, buildHomeJsonLd } from "@/lib/seo";
+import { parseNovelEdition } from "@/lib/editions";
 
 export const metadata: Metadata = {
   title: {
     absolute: "Read Reverend Insanity (RI) Online Free — All 2,334 Chapters",
   },
   description:
-    "Read Reverend Insanity (RI / Gu Zhenren / 蛊真人) online free. Best ad-free web novel reader for all 2,334 chapters in English & Chinese raw, with bookmarks and EPUB download.",
+    "Read Reverend Insanity (RI / Gu Zhenren / 蛊真人) online free. Best ad-free web novel reader for English & Chinese raw (2,334 chapters) plus Arabic translation (466 chapters), with bookmarks and EPUB download.",
   keywords: SEO_KEYWORDS,
   alternates: {
     canonical: "/",
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Read Reverend Insanity (RI) Online Free — All 2,334 Chapters",
     description:
-      "Free, ad-free online reader for Gu Zhenren's Reverend Insanity (蛊真人). All 2,334 chapters in English and Chinese raw, customizable typography, and offline EPUB downloads.",
+      "Free, ad-free online reader for Gu Zhenren's Reverend Insanity (蛊真人). English & Chinese raw (2,334 chapters) plus Arabic translation (466 chapters), customizable typography, and offline EPUB downloads.",
     url: "/",
     siteName: SITE_NAME,
     type: "website",
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Read Reverend Insanity (RI) Online Free — All 2,334 Chapters",
     description:
-      "Best ad-free reader for Reverend Insanity (RI / Gu Zhenren): all 2,334 chapters online free in English & Chinese raw, plus EPUB downloads.",
+      "Best ad-free reader for Reverend Insanity (RI / Gu Zhenren): English & Chinese raw (2,334 chapters), Arabic translation (466 chapters), plus EPUB downloads.",
     images: ["/opengraph-image"],
   },
 };
@@ -47,7 +48,7 @@ export default async function HomePage() {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   const cookieStore = await cookies();
   const rawCookieEdition = cookieStore.get("reverend_reader_edition")?.value;
-  const initialEdition: "en" | "zh" = rawCookieEdition === "zh" ? "zh" : "en";
+  const initialEdition = parseNovelEdition(rawCookieEdition);
   const lastReadRaw = cookieStore.get("reverend_last_read")?.value;
   const parsedLast = lastReadRaw ? parseInt(lastReadRaw, 10) : NaN;
   let continueChapter =

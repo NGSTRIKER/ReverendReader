@@ -46,6 +46,9 @@ export const SEO_KEYWORDS: string[] = [
   "Reverend Insanity chapter 1",
   "Reverend Insanity English translation",
   "Reverend Insanity Chinese raw",
+  "Reverend Insanity Arabic",
+  "القس المجنون",
+  "رواية القس المجنون",
   "Reverend Insanity epub",
   "Reverend Insanity epub download",
   "Reverend Insanity free download",
@@ -106,7 +109,7 @@ export const NOVEL_DISCOVERY_TAGS: readonly { label: string; href: string }[] = 
   { label: "The Legends of Ren Zu", href: "/read?toc=1" },
   { label: "All 2,334 Chapters", href: "/read?toc=1" },
   { label: "Ad-Free Web Novel Reader", href: "/read" },
-  { label: "English & Chinese Raw", href: "/read?edition=zh" },
+  { label: "English, Chinese & Arabic", href: "/read?c=1&edition=ar" },
   { label: "Free EPUB Download", href: "/downloads/Reverend_Insanity.epub" },
   { label: "Xuanhuan & Progression", href: "/#volumes" },
 ];
@@ -125,7 +128,7 @@ export const FAQ_ITEMS: readonly FaqEntry[] = [
   {
     question: "How many chapters does Reverend Insanity have?",
     answer:
-      "Reverend Insanity by Gu Zhenren (蛊真人) spans 2,334 translated chapters and approximately 4.86 million words across six major volumes, from Qing Mao Mountain to the Crazed Demon Cave. Both the complete English translation and the original 2,334-chapter Chinese raw edition are available.",
+      "Reverend Insanity by Gu Zhenren (蛊真人) spans 2,334 translated chapters and approximately 4.86 million words across six major volumes, from Qing Mao Mountain to the Crazed Demon Cave. Both the complete 2,334-chapter English translation and Chinese raw edition are available, alongside 466 Arabic-translated chapters.",
   },
   {
     question: "Why is Reverend Insanity considered one of the best web novels?",
@@ -167,8 +170,8 @@ export function buildHomeJsonLd(baseUrl: string = SITE_URL) {
         name: SITE_NAME,
         alternateName: ["RI Reader", "Reverend Insanity Online", "Gu Zhenren Reader"],
         description:
-          "Free, ad-free online reader for all 2,334 chapters of Reverend Insanity (RI / Gu Zhenren / 蛊真人) in English and Chinese raw, with offline EPUB downloads and synced progress.",
-        inLanguage: ["en", "zh-Hans"],
+          "Free, ad-free online reader for Reverend Insanity (RI / Gu Zhenren / 蛊真人) in English, Chinese raw (2,334 chapters), and Arabic (466 chapters), with offline EPUB downloads and synced progress.",
+        inLanguage: ["en", "zh-Hans", "ar"],
         keywords: SEO_KEYWORDS.slice(0, 35).join(", "),
         potentialAction: {
           "@type": "ReadAction",
@@ -195,7 +198,7 @@ export function buildHomeJsonLd(baseUrl: string = SITE_URL) {
         breadcrumb: { "@id": `${normalizedBase}/#breadcrumb` },
         inLanguage: "en",
         description:
-          "Read Reverend Insanity (RI) by Gu Zhenren online free. Best ad-free web novel reader for all 2,334 chapters in English & Chinese raw, with customizable typography and EPUB download.",
+          "Read Reverend Insanity (RI) by Gu Zhenren online free. Best ad-free web novel reader in English, Chinese raw (2,334 chapters), and Arabic (466 chapters), with customizable typography and EPUB download.",
       },
       {
         "@type": "BreadcrumbList",
@@ -247,7 +250,7 @@ export function buildHomeJsonLd(baseUrl: string = SITE_URL) {
           "Web Novel",
         ],
         numberOfPages: NOVEL_CHAPTER_COUNT,
-        inLanguage: ["en", "zh-Hans"],
+        inLanguage: ["en", "zh-Hans", "ar"],
         isAccessibleForFree: true,
         keywords: SEO_KEYWORDS.join(", "),
         description:
@@ -277,6 +280,15 @@ export function buildHomeJsonLd(baseUrl: string = SITE_URL) {
             numberOfPages: NOVEL_CHAPTER_COUNT,
             isAccessibleForFree: true,
             url: `${normalizedBase}/read?edition=zh`,
+          },
+          {
+            "@type": "Book",
+            name: "القس المجنون — Arabic Translation",
+            bookFormat: "https://schema.org/EBook",
+            inLanguage: "ar",
+            numberOfPages: 466,
+            isAccessibleForFree: true,
+            url: `${normalizedBase}/read?c=1&edition=ar`,
           },
           {
             "@type": "Book",

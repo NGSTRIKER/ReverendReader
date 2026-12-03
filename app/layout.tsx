@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { THEME_COOKIE, parseThemeCookie } from "@/lib/theme";
 import { SEO_KEYWORDS, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { getEditionHtmlLang, parseNovelEdition } from "@/lib/editions";
 import "./globals.css";
 
 const siteUrl = SITE_URL;
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     template: "%s | Reverend Reader",
   },
   description:
-    "Read Reverend Insanity (RI / Gu Zhenren / 蛊真人) online free. Best ad-free web novel reader for all 2,334 chapters in English and Chinese raw, with EPUB download and synced bookmarks.",
+    "Read Reverend Insanity (RI / Gu Zhenren / 蛊真人) online free. Best ad-free web novel reader for English & Chinese raw (2,334 chapters) plus Arabic translation (466 chapters), with EPUB download and synced bookmarks.",
   keywords: SEO_KEYWORDS,
   authors: [{ name: "Gu Zhenren" }],
   creator: SITE_NAME,
@@ -71,11 +72,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Read Reverend Insanity (RI) Online Free — All 2,334 Chapters",
     description:
-      "Free, ad-free reader for all 2,334 chapters of Gu Zhenren's Reverend Insanity (蛊真人) in English and Chinese raw, with adjustable typography, bookmarks, and EPUB downloads.",
+      "Free, ad-free reader for Gu Zhenren's Reverend Insanity (蛊真人) in English, Chinese raw (2,334 chapters), and Arabic (466 chapters), with adjustable typography, bookmarks, and EPUB downloads.",
     url: siteUrl,
     siteName: SITE_NAME,
     locale: "en_US",
-    alternateLocale: ["zh_CN"],
+    alternateLocale: ["zh_CN", "ar_AR"],
     type: "website",
     images: [
       {
@@ -96,7 +97,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Read Reverend Insanity (RI) Online Free — All 2,334 Chapters",
     description:
-      "Best ad-free reader for Gu Zhenren's Reverend Insanity (蛊真人): all 2,334 chapters online free in English & Chinese raw, plus EPUB downloads.",
+      "Best ad-free reader for Gu Zhenren's Reverend Insanity (蛊真人): English & Chinese raw (2,334 chapters), Arabic translation (466 chapters), plus EPUB downloads.",
     images: ["/opengraph-image"],
   },
   robots: {
@@ -125,7 +126,7 @@ export default async function RootLayout({
   const cookieStore = await cookies();
   const theme = parseThemeCookie(cookieStore.get(THEME_COOKIE)?.value);
   const rawEdition = cookieStore.get("reverend_reader_edition")?.value;
-  const htmlLang = rawEdition === "zh" ? "zh-Hans" : "en";
+  const htmlLang = getEditionHtmlLang(parseNovelEdition(rawEdition));
 
   return (
     <html
