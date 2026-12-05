@@ -1,4 +1,5 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
+import type { NextRequest } from "next/server";
 import { StaffRole } from "@/types/novel";
 
 export function normalizeDiscordUsername(raw?: string | null): string {
@@ -6,18 +7,22 @@ export function normalizeDiscordUsername(raw?: string | null): string {
   return raw.trim().replace(/^@+/, "").replace(/#0$/, "").toLowerCase();
 }
 
+/**
+ * Extracts the verified Discord handle strictly from immutable OAuth identity_data
+ * (never from client-editable user_metadata).
+ */
 export function extractUserDiscordUsername(
   user: User | null | undefined,
   profileUsername?: string | null
 ): string {
   if (!user) return "";
-  const meta = user.user_metadata || {};
+  const discordIdentity = user.identities?.find((i) => i.provider === "discord");
+  const idData = (discordIdentity?.identity_data || {}) as Record<string, unknown>;
   const candidates = [
-    typeof meta.preferred_username === "string" ? meta.preferred_username : null,
-    typeof meta.user_name === "string" ? meta.user_name : null,
-    typeof meta.full_name === "string" ? meta.full_name : null,
-    typeof meta.name === "string" ? meta.name : null,
-    typeof meta.custom_claims?.username === "string" ? meta.custom_claims.username : null,
+    typeof idData.preferred_username === "string" ? idData.preferred_username : null,
+    typeof idData.user_name === "string" ? idData.user_name : null,
+    typeof idData.full_name === "string" ? idData.full_name : null,
+    typeof idData.name === "string" ? idData.name : null,
     profileUsername,
   ];
   for (const c of candidates) {
@@ -55,10 +60,31 @@ export async function getStaffRoleForUser(
     // Gracefully fall back if migration hasn't been applied yet
   }
 
-  const username = extractUserDiscordUsername(user);
-  if (isEnvBootstrapAdmin(username)) {
-    return "admin";
+  // Only allow bootstrap env admin check when verified via Discord OAuth identity
+  const discordIdentity = user.identities?.find((i) => i.provider === "discord");
+  if (discordIdentity) {
+    const username = extractUserDiscordUsername(user);
+    if (isEnvBootstrapAdmin(username)) {
+      return "admin";
+    }
   }
 
   return null;
+}
+
+/**
+ * Validates that state-changing requests originate from the same host (CSRF guard).
+ */
+export function verifySameOrigin(request: NextRequest): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+  const expectedHost =
+    request.headers.get("x-forwarded-host")?.split(",")[0]?.trim() ||
+    request.headers.get("host");
+  if (!expectedHost) return false;
+  try {
+    return new URL(origin).host.toLowerCase() === expectedHost.toLowerCase();
+  } catch {
+    return false;
+  }
 }

@@ -5,6 +5,7 @@ import {
   getStaffRoleForUser,
   isEnvBootstrapAdmin,
   normalizeDiscordUsername,
+  verifySameOrigin,
 } from "@/lib/editorialAuth";
 import { StaffRole } from "@/types/novel";
 
@@ -62,6 +63,9 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
+  }
   const auth = await ensureAdminAccess();
   if ("error" in auth) return auth.error;
 
@@ -108,6 +112,9 @@ export async function POST(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
+  }
   const auth = await ensureAdminAccess();
   if ("error" in auth) return auth.error;
 

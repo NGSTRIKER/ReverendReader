@@ -1,10 +1,29 @@
+import fs from "fs";
+import path from "path";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { parseNovelEdition } from "@/lib/editions";
-import { sanitizeChapterBlocks } from "@/lib/chapterBlocks";
-import { getChapterCacheTag } from "@/lib/chapterOverrides";
-import { getStaffRoleForUser } from "@/lib/editorialAuth";
+import { EDITION_ASSET_MAP, parseNovelEdition } from "@/lib/editions";
+import { sanitizeChapterBlocks, textToParagraphBlocks } from "@/lib/chapterBlocks";
+import { getCachedChapterOverride, getChapterCacheTag, readBaseChapterText } from "@/lib/chapterOverrides";
+import { getStaffRoleForUser, verifySameOrigin } from "@/lib/editorialAuth";
+import { ChapterBlock, ManifestData, NovelEdition } from "@/types/novel";
+
+async function loadExistingChapterState(edition: NovelEdition, chapterId: number): Promise<{ title: string; blocks: ChapterBlock[] }> {
+  const override = await getCachedChapterOverride(edition, chapterId);
+  if (override) {
+    return { title: override.title, blocks: override.blocks };
+  }
+  const manifestPath = path.join(process.cwd(), "public", EDITION_ASSET_MAP[edition].manifestFile);
+  const rawManifest = fs.readFileSync(manifestPath, "utf-8");
+  const manifest = JSON.parse(rawManifest) as ManifestData;
+  const meta = manifest.chapters.find((c) => c.id === chapterId);
+  const baseText = meta ? readBaseChapterText(meta, edition) : "";
+  return {
+    title: meta?.title || `Chapter ${chapterId}`,
+    blocks: textToParagraphBlocks(baseText || ""),
+  };
+}
 
 export async function GET(request: NextRequest) {
   const supabase = await createClient();
@@ -43,6 +62,9 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
+  }
   const supabase = await createClient();
   const {
     data: { user },
@@ -96,6 +118,37 @@ export async function POST(request: NextRequest) {
   const note =
     typeof body.note === "string" && body.note.trim() ? body.note.trim().slice(0, 240) : null;
 
+  // Enforce role-level block boundaries server-side
+  if (role === "artist" || role === "translator") {
+    const existing = await loadExistingChapterState(edition, chapterId);
+    if (role === "artist") {
+      const stripImages = (list: ChapterBlock[]) =>
+        list.filter((b) => b.type !== "image").map(({ id: _id, ...rest }) => rest);
+      if (
+        title !== existing.title ||
+        JSON.stringify(stripImages(sanitizedBlocks)) !== JSON.stringify(stripImages(existing.blocks))
+      ) {
+        return NextResponse.json(
+          { error: "Artists can only insert, edit, or remove illustration blocks." },
+          { status: 403 }
+        );
+      }
+    } else if (role === "translator") {
+      const existingImgUrls = new Set(
+        existing.blocks.filter((b) => b.type === "image").map((b) => b.url)
+      );
+      const hasNewImage = sanitizedBlocks.some(
+        (b) => b.type === "image" && !existingImgUrls.has(b.url)
+      );
+      if (hasNewImage) {
+        return NextResponse.json(
+          { error: "Translators cannot upload or add new illustration blocks." },
+          { status: 403 }
+        );
+      }
+    }
+  }
+
   const { data, error } = await supabase.rpc("save_chapter_override", {
     p_edition: edition,
     p_chapter_id: chapterId,
@@ -141,6 +194,9 @@ export async function POST(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
+  }
   const supabase = await createClient();
   const {
     data: { user },
