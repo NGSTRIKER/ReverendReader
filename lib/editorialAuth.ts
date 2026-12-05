@@ -1,6 +1,7 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import type { NextRequest } from "next/server";
 import { StaffRole } from "@/types/novel";
+import { getSafeBaseOrigin } from "@/lib/auth/origin";
 
 export function normalizeDiscordUsername(raw?: string | null): string {
   if (!raw) return "";
@@ -73,17 +74,21 @@ export async function getStaffRoleForUser(
 }
 
 /**
- * Validates that state-changing requests originate from the same host (CSRF guard).
+ * Validates that state-changing requests originate from an allowed same-origin host (CSRF guard).
  */
 export function verifySameOrigin(request: NextRequest): boolean {
+  const fetchSite = request.headers.get("sec-fetch-site")?.toLowerCase();
+  if (fetchSite === "cross-site") return false;
+
   const origin = request.headers.get("origin");
   if (!origin) return true;
-  const expectedHost =
-    request.headers.get("x-forwarded-host")?.split(",")[0]?.trim() ||
-    request.headers.get("host");
-  if (!expectedHost) return false;
+
+  const safeBase = getSafeBaseOrigin(
+    request.url,
+    request.headers.get("x-forwarded-host")
+  );
   try {
-    return new URL(origin).host.toLowerCase() === expectedHost.toLowerCase();
+    return new URL(origin).origin.toLowerCase() === new URL(safeBase).origin.toLowerCase();
   } catch {
     return false;
   }
