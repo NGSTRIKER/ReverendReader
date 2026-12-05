@@ -8,13 +8,26 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ManifestData, ReaderSettings, Bookmark, ChapterMetadata, NovelEdition } from "@/types/novel";
+import {
+  ManifestData,
+  ReaderSettings,
+  Bookmark,
+  ChapterMetadata,
+  NovelEdition,
+  ChapterPayload,
+  StaffRole,
+} from "@/types/novel";
 import { EDITION_ASSET_MAP, getEditionHtmlLang } from "@/lib/editions";
 import { ChapterNavigation } from "./ChapterNavigation";
 import { ChapterContent } from "./ChapterContent";
 import { InteractionSidebar } from "./InteractionSidebar";
 import { useFluidScroll } from "./useFluidScroll";
-import { fetchChapterContent, preloadChapter } from "@/lib/chapterFetcher";
+import {
+  fetchChapterPayload,
+  invalidateChapterCache,
+  preloadChapter,
+} from "@/lib/chapterFetcher";
+import { blocksToPlainParagraphs, textToParagraphBlocks } from "@/lib/chapterBlocks";
 import { useParadeeTts } from "@/lib/tts/useParadeeTts";
 import {
   loadThemeSettings,
@@ -84,6 +97,11 @@ const TtsPlayerBar = dynamic(
   { ssr: false }
 );
 
+const ChapterEditor = dynamic(
+  () => import("./ChapterEditor").then((mod) => mod.ChapterEditor),
+  { ssr: false }
+);
+
 export interface InitialChapterInfo {
   id: number;
   number: number;
@@ -96,12 +114,14 @@ interface ReaderInterfaceProps {
   initialEdition?: NovelEdition;
   initialChapter?: InitialChapterInfo;
   totalChapters?: number;
+  initialPayload?: ChapterPayload | null;
   initialContent?: string | null;
   initialChapterId?: number;
   initialSettings?: ReaderSettings;
   initialScroll?: number;
   initialVersion?: number;
   initialUserId?: string;
+  initialStaffRole?: StaffRole | null;
   initialTocOpen?: boolean;
 }
 
@@ -122,12 +142,14 @@ export function ReaderInterface({
   initialEdition = "en",
   initialChapter,
   totalChapters,
+  initialPayload,
   initialContent,
   initialChapterId = 1,
   initialSettings = DEFAULT_SETTINGS,
   initialScroll,
   initialVersion,
   initialUserId,
+  initialStaffRole = null,
   initialTocOpen = false,
 }: ReaderInterfaceProps) {
   const totalChaptersCount = totalChapters ?? manifest?.totalChapters ?? 2334;
@@ -152,9 +174,22 @@ export function ReaderInterface({
 
   // Current Chapter State
   const [currentChapterId, setCurrentChapterId] = useState<number>(initialId);
-  const [content, setContent] = useState<string | null>(initialContent ?? null);
-  const [loading, setLoading] = useState<boolean>(!initialContent);
+  const [payload, setPayload] = useState<ChapterPayload | null>(() => {
+    if (initialPayload) return initialPayload;
+    if (initialContent) {
+      return {
+        title: initialChapter?.title ?? `Chapter ${initialId}`,
+        blocks: textToParagraphBlocks(initialContent),
+        source: "base",
+        version: 0,
+      };
+    }
+    return null;
+  });
+  const [loading, setLoading] = useState<boolean>(!initialPayload && !initialContent);
   const [error, setError] = useState<string | null>(null);
+  const [staffRole] = useState<StaffRole | null>(initialStaffRole);
+  const [isEditing, setIsEditing] = useState<boolean>(false);
 
   // User Auth State
   const [user, setUser] = useState<User | null>(null);
@@ -1006,7 +1041,7 @@ export function ReaderInterface({
 
   // Restore scroll position after content renders and fonts finish laying out
   useEffect(() => {
-    if (loading || !content) return;
+    if (loading || !payload) return;
 
     if (targetRestorationScrollRef.current !== undefined) {
       const scrollRatio = targetRestorationScrollRef.current;
@@ -1038,7 +1073,7 @@ export function ReaderInterface({
         cancelled = true;
       };
     }
-  }, [loading, content]);
+  }, [loading, payload]);
 
   // Load Chapter Content
   const loadChapter = useCallback(
@@ -1052,10 +1087,11 @@ export function ReaderInterface({
       setLoading(true);
       setError(null);
 
-      try {
-        const text = await fetchChapterContent({ id }, edition);
-        setContent(text);
-        setLoading(false);
+    try {
+      const nextPayload = await fetchChapterPayload({ id }, edition);
+      setPayload(nextPayload);
+      setIsEditing(false);
+      setLoading(false);
 
         // Save last read position to cookie and localStorage
         try {
@@ -1093,11 +1129,12 @@ export function ReaderInterface({
   );
 
   const isInitialMount = useRef(true);
+  const hasInitialSSR = Boolean(initialPayload || initialContent);
 
   useEffect(() => {
     if (isInitialMount.current) {
       isInitialMount.current = false;
-      if (initialContent && currentChapterId === initialId) {
+      if (hasInitialSSR && currentChapterId === initialId) {
         // Content was pre-rendered by SSR; preload adjacent chapters
         if (nextChapterId !== null) {
           preloadChapter({ id: nextChapterId }, edition);
@@ -1109,7 +1146,7 @@ export function ReaderInterface({
       }
     }
     loadChapter(currentChapterId);
-  }, [currentChapterId, loadChapter, initialContent, initialId, prevChapterId, nextChapterId, edition]);
+  }, [currentChapterId, loadChapter, hasInitialSSR, initialId, prevChapterId, nextChapterId, edition]);
 
   const handlePrev = useCallback(() => {
     if (prevChapterId !== null) {
@@ -1126,12 +1163,9 @@ export function ReaderInterface({
   }, [nextChapterId, flushProgressNow]);
 
   const chapterParagraphs = React.useMemo(() => {
-    if (!content) return [];
-    return content
-      .split(/\n\s*\n/)
-      .map((p) => p.trim())
-      .filter((p) => p.length > 0);
-  }, [content]);
+    if (!payload?.blocks) return [];
+    return blocksToPlainParagraphs(payload.blocks);
+  }, [payload]);
 
   const ttsEnabled = edition === "en";
   const tts = useParadeeTts({
@@ -1449,6 +1483,9 @@ export function ReaderInterface({
           onToggleTts={handleToggleTts}
           isTtsActive={tts.isOpen}
           ttsAvailable={ttsEnabled}
+          staffRole={staffRole}
+          isEditing={isEditing}
+          onToggleEdit={() => setIsEditing((prev) => !prev)}
         />
 
         {/* Reading Canvas (reserves right padding only on desktop when sidebar is visible) */}
@@ -1457,23 +1494,79 @@ export function ReaderInterface({
             sidebarVisible ? "px-3.5 sm:pl-6 sm:pr-16" : "px-3.5 sm:px-6"
           }`}
         >
-          <ChapterContent
-            chapter={currentChapter}
-            content={content}
-            loading={loading}
-            error={error}
-            onRetry={handleRetryChapter}
-            hasPrev={hasPrev}
-            hasNext={hasNext}
-            onPrev={handlePrev}
-            onNext={handleNext}
-            onOpenToc={handleOpenToc}
-            settings={settings}
-            hasCustomBg={Boolean(customBgUrl)}
-            edition={edition}
-            activeSentence={tts.activeSentence}
-            activeWord={tts.activeWord}
-          />
+          {isEditing && staffRole && payload ? (
+            <ChapterEditor
+              edition={edition}
+              chapterId={currentChapter.id}
+              initialTitle={payload.title || currentChapter.title}
+              initialBlocks={payload.blocks}
+              initialVersion={payload.version}
+              staffRole={staffRole}
+              onCancel={() => setIsEditing(false)}
+              onSaved={(saved) => {
+                invalidateChapterCache(edition, currentChapter.id);
+                setPayload({
+                  title: saved.title,
+                  blocks: saved.blocks,
+                  source: "override",
+                  version: saved.version,
+                });
+                setIsEditing(false);
+                showToast({
+                  type: "success",
+                  message: `Published Chapter ${currentChapter.number} (v${saved.version}).`,
+                });
+              }}
+              onResetToBase={async () => {
+                const res = await fetch(
+                  `/api/editor/chapter?edition=${edition}&id=${currentChapter.id}`,
+                  { method: "DELETE" }
+                );
+                if (!res.ok) {
+                  const err = await res.json().catch(() => ({}));
+                  showToast({
+                    type: "error",
+                    message: err.error || "Could not reset chapter.",
+                  });
+                  return;
+                }
+                invalidateChapterCache(edition, currentChapter.id);
+                const fresh = await fetchChapterPayload(
+                  { id: currentChapter.id },
+                  edition,
+                  { bypassCache: true }
+                );
+                setPayload(fresh);
+                setIsEditing(false);
+                showToast({
+                  type: "success",
+                  message: `Reset Chapter ${currentChapter.number} to original text.`,
+                });
+              }}
+            />
+          ) : (
+            <ChapterContent
+              chapter={
+                payload?.title && payload.source === "override"
+                  ? { ...currentChapter, title: payload.title }
+                  : currentChapter
+              }
+              blocks={payload?.blocks ?? null}
+              loading={loading}
+              error={error}
+              onRetry={handleRetryChapter}
+              hasPrev={hasPrev}
+              hasNext={hasNext}
+              onPrev={handlePrev}
+              onNext={handleNext}
+              onOpenToc={handleOpenToc}
+              settings={settings}
+              hasCustomBg={Boolean(customBgUrl)}
+              edition={edition}
+              activeSentence={tts.activeSentence}
+              activeWord={tts.activeWord}
+            />
+          )}
         </main>
       </div>
 

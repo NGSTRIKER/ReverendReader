@@ -1,66 +1,61 @@
-import { ChapterMetadata, NovelEdition } from "@/types/novel";
+import { ChapterPayload, NovelEdition } from "@/types/novel";
+import { cleanChapterContent, textToParagraphBlocks } from "@/lib/chapterBlocks";
 
-const chapterCache = new Map<string, string>();
+export { cleanChapterContent };
 
-/**
- * Strips the internal conversion delimiters from the raw chapter text
- * so the reader displays pure, beautiful novel content.
- */
-export function cleanChapterContent(rawText: string): string {
-  // Delimiter line is 80 equals signs
-  const lines = rawText.split("\n");
-  let startIndex = 0;
+const payloadCache = new Map<string, ChapterPayload>();
 
-  // Check if starts with delimiter block
-  if (lines[0]?.trim().startsWith("========")) {
-    // Find second delimiter line
-    for (let i = 1; i < Math.min(lines.length, 10); i++) {
-      if (lines[i]?.trim().startsWith("========")) {
-        startIndex = i + 1;
-        break;
-      }
+function cachePayload(cacheKey: string, payload: ChapterPayload) {
+  if (payloadCache.size > 50) {
+    const firstKey = payloadCache.keys().next().value;
+    if (firstKey !== undefined) {
+      payloadCache.delete(firstKey);
     }
   }
-
-  const bodyLines = lines.slice(startIndex);
-  return bodyLines.join("\n").trim();
+  payloadCache.set(cacheKey, payload);
 }
 
 /**
- * Fetches a single chapter with performance optimization:
- * 1. Returns from client memory cache if available.
- * 2. Fetches byte slice directly from /api/chapter?id=${id}&edition=${edition}
- * 3. Never keeps more than 50 chapters in memory cache to avoid memory leaks.
+ * Invalidates cached chapter payload after an editorial save or rollback.
  */
-export async function fetchChapterContent(
+export function invalidateChapterCache(edition: NovelEdition, chapterId: number) {
+  payloadCache.delete(`${edition}-${chapterId}`);
+}
+
+/**
+ * Fetches structured chapter payload (Supabase override if present, else static text blocks).
+ */
+export async function fetchChapterPayload(
   chapter: { id: number },
-  edition: NovelEdition = "en"
-): Promise<string> {
+  edition: NovelEdition = "en",
+  options?: { bypassCache?: boolean }
+): Promise<ChapterPayload> {
   const cacheKey = `${edition}-${chapter.id}`;
-  if (chapterCache.has(cacheKey)) {
-    return chapterCache.get(cacheKey)!;
+  if (!options?.bypassCache && payloadCache.has(cacheKey)) {
+    return payloadCache.get(cacheKey)!;
   }
 
-  const apiRes = await fetch(`/api/chapter?id=${chapter.id}&edition=${edition}`);
+  const freshParam = options?.bypassCache ? "&_t=" + Date.now() : "";
+  const apiRes = await fetch(
+    `/api/chapter?id=${chapter.id}&edition=${edition}&format=json${freshParam}`,
+    options?.bypassCache ? { cache: "no-store" } : undefined
+  );
   if (!apiRes.ok) {
     throw new Error("Couldn't load this chapter right now. Please try again.");
   }
 
-  const rawText = await apiRes.text();
-  const cleaned = cleanChapterContent(rawText);
-  cacheChapter(cacheKey, cleaned);
-  return cleaned;
-}
+  const data = (await apiRes.json()) as Partial<ChapterPayload>;
+  const payload: ChapterPayload = {
+    title: typeof data.title === "string" ? data.title : `Chapter ${chapter.id}`,
+    blocks: Array.isArray(data.blocks) ? data.blocks : textToParagraphBlocks(""),
+    source: data.source === "override" ? "override" : "base",
+    version: typeof data.version === "number" ? data.version : 0,
+    updatedBy: data.updatedBy ?? null,
+    updatedAt: data.updatedAt ?? null,
+  };
 
-function cacheChapter(cacheKey: string, content: string) {
-  // Evict oldest chapters if cache grows beyond 50 chapters
-  if (chapterCache.size > 50) {
-    const firstKey = chapterCache.keys().next().value;
-    if (firstKey !== undefined) {
-      chapterCache.delete(firstKey);
-    }
-  }
-  chapterCache.set(cacheKey, content);
+  cachePayload(cacheKey, payload);
+  return payload;
 }
 
 /**
@@ -72,7 +67,6 @@ export function preloadChapter(
 ) {
   if (!chapter) return;
   const cacheKey = `${edition}-${chapter.id}`;
-  if (chapterCache.has(cacheKey)) return;
-  // Trigger background fetch without awaiting
-  fetchChapterContent(chapter, edition).catch(() => {});
+  if (payloadCache.has(cacheKey)) return;
+  fetchChapterPayload(chapter, edition).catch(() => {});
 }

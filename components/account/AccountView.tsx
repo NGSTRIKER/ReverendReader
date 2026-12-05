@@ -6,12 +6,14 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { sanitizeAvatarUrl, cleanPublicUsername } from "@/lib/supabase/social";
 import { Profile, ReadingProgress, DatabaseBookmark } from "@/types/database";
+import { StaffRole } from "@/types/novel";
 import type { User } from "@supabase/supabase-js";
 import {
   ArrowRight,
   Bookmark,
   Calendar,
   LogOut,
+  ShieldCheck,
   Trash2,
   AlertCircle,
   CheckCircle2,
@@ -23,6 +25,7 @@ interface AccountViewProps {
   profile: Profile | null;
   initialProgress: ReadingProgress | null;
   initialBookmarks: DatabaseBookmark[];
+  staffRole?: StaffRole | null;
 }
 
 export function AccountView({
@@ -30,6 +33,7 @@ export function AccountView({
   profile,
   initialProgress,
   initialBookmarks,
+  staffRole = null,
 }: AccountViewProps) {
   const router = useRouter();
   const [bookmarks, setBookmarks] = useState<DatabaseBookmark[]>(initialBookmarks);
@@ -194,7 +198,16 @@ export function AccountView({
             </div>
           </div>
 
-          <div className="flex items-center">
+          <div className="flex flex-wrap items-center gap-2">
+            {staffRole === "admin" && (
+              <Link
+                href="/admin"
+                className="btn-quiet min-h-[44px] sm:min-h-[38px] rounded-xl text-xs text-accent border-accent/40 hover:bg-accent/10 inline-flex items-center gap-1.5"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Admin Panel</span>
+              </Link>
+            )}
             <button
               type="button"
               onClick={handleSignOut}

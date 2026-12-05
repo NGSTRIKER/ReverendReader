@@ -6,14 +6,16 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { ChapterMetadata, NovelEdition, ReaderSettings } from "@/types/novel";
+import { ChapterBlock, ChapterMetadata, NovelEdition, ReaderSettings } from "@/types/novel";
+import { textToParagraphBlocks } from "@/lib/chapterBlocks";
 import { getReaderFontClass } from "@/lib/storage";
 import type { ActiveSentenceHighlight, ActiveWordHighlight } from "@/lib/tts/useParadeeTts";
 import { ChevronLeft, ChevronRight, AlertCircle, RefreshCw } from "lucide-react";
 
 interface ChapterContentProps {
   chapter: ChapterMetadata;
-  content: string | null;
+  blocks?: ChapterBlock[] | null;
+  content?: string | null;
   loading: boolean;
   error: string | null;
   onRetry: () => void;
@@ -85,7 +87,8 @@ function splitChapterHeading(
 
 export const ChapterContent = React.memo(function ChapterContent({
   chapter,
-  content,
+  blocks = null,
+  content = null,
   loading,
   error,
   onRetry,
@@ -115,13 +118,11 @@ export const ChapterContent = React.memo(function ChapterContent({
       el.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }, [activeSentence?.index]);
-  const paragraphs = React.useMemo(() => {
-    if (!content) return [];
-    return content
-      .split(/\n\s*\n/)
-      .map((p) => p.trim())
-      .filter((p) => p.length > 0);
-  }, [content]);
+  const resolvedBlocks = React.useMemo<ChapterBlock[]>(() => {
+    if (blocks && blocks.length > 0) return blocks;
+    if (content) return textToParagraphBlocks(content);
+    return [];
+  }, [blocks, content]);
 
   const isFullWidth = settings.maxWidth >= 9999;
   const maxWidthStyle = isFullWidth ? "100%" : `min(100%, ${settings.maxWidth}px)`;
@@ -241,7 +242,7 @@ export const ChapterContent = React.memo(function ChapterContent({
       )}
 
       {/* Empty Content Fallback */}
-      {!loading && !error && paragraphs.length === 0 && (
+      {!loading && !error && resolvedBlocks.length === 0 && (
         <div className="my-8 rounded-2xl border border-line bg-sunken p-6 text-center font-sans">
             <p className="text-sm text-muted mb-4">
               {isZh
@@ -261,8 +262,8 @@ export const ChapterContent = React.memo(function ChapterContent({
         </div>
       )}
 
-      {/* Chapter Prose */}
-      {!loading && !error && paragraphs.length > 0 && (
+      {/* Chapter Prose & Rich Blocks */}
+      {!loading && !error && resolvedBlocks.length > 0 && (
         <div
           dir={proseDir}
           lang={proseLang}
@@ -277,42 +278,116 @@ export const ChapterContent = React.memo(function ChapterContent({
                 : undefined,
           }}
         >
-          {paragraphs.map((para, index) => {
-            if (!activeSentence || activeSentence.paragraphIndex !== index) {
-              return <p key={index}>{para}</p>;
-            }
-            const sFrom = Math.max(0, Math.min(para.length, activeSentence.from));
-            const sTo = Math.max(sFrom, Math.min(para.length, activeSentence.to));
-            const hasWord =
-              activeWord &&
-              activeWord.paragraphIndex === index &&
-              activeWord.from >= sFrom &&
-              activeWord.to <= sTo &&
-              activeWord.from < activeWord.to;
+          {(() => {
+            let speakableIdx = -1;
+            const renderHighlightedText = (rawText: string, ttsIndex: number) => {
+              if (!activeSentence || activeSentence.paragraphIndex !== ttsIndex) {
+                return rawText;
+              }
+              const sFrom = Math.max(0, Math.min(rawText.length, activeSentence.from));
+              const sTo = Math.max(sFrom, Math.min(rawText.length, activeSentence.to));
+              const hasWord =
+                activeWord &&
+                activeWord.paragraphIndex === ttsIndex &&
+                activeWord.from >= sFrom &&
+                activeWord.to <= sTo &&
+                activeWord.from < activeWord.to;
+              return (
+                <>
+                  {rawText.slice(0, sFrom)}
+                  <span
+                    ref={activeSentenceRef}
+                    className="bg-accent/10 rounded px-0.5 transition-colors duration-150"
+                  >
+                    {hasWord ? (
+                      <>
+                        {rawText.slice(sFrom, activeWord.from)}
+                        <span className="bg-accent/25 rounded px-0.5 underline decoration-accent/60 underline-offset-4">
+                          {rawText.slice(activeWord.from, activeWord.to)}
+                        </span>
+                        {rawText.slice(activeWord.to, sTo)}
+                      </>
+                    ) : (
+                      rawText.slice(sFrom, sTo)
+                    )}
+                  </span>
+                  {rawText.slice(sTo)}
+                </>
+              );
+            };
 
-            return (
-              <p key={index}>
-                {para.slice(0, sFrom)}
-                <span
-                  ref={activeSentenceRef}
-                  className="bg-accent/10 rounded px-0.5 transition-colors duration-150"
-                >
-                  {hasWord ? (
-                    <>
-                      {para.slice(sFrom, activeWord.from)}
-                      <span className="bg-accent/25 rounded px-0.5 underline decoration-accent/60 underline-offset-4">
-                        {para.slice(activeWord.from, activeWord.to)}
-                      </span>
-                      {para.slice(activeWord.to, sTo)}
-                    </>
-                  ) : (
-                    para.slice(sFrom, sTo)
-                  )}
-                </span>
-                {para.slice(sTo)}
-              </p>
-            );
-          })}
+            return resolvedBlocks.map((block, index) => {
+              if (block.type === "image") {
+                return (
+                  <figure
+                    key={block.id || index}
+                    className="my-7 sm:my-9 flex flex-col items-center font-sans"
+                  >
+                    <img
+                      src={block.url}
+                      alt={block.alt || "Chapter illustration"}
+                      width={block.width}
+                      height={block.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-[75vh] w-auto max-w-full rounded-xl border border-line bg-sunken object-contain shadow-md"
+                    />
+                    {block.caption && (
+                      <figcaption className="mt-2.5 text-center text-xs sm:text-sm text-muted italic">
+                        {block.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                );
+              }
+
+              speakableIdx += 1;
+              const currentTtsIdx = speakableIdx;
+
+              if (block.type === "quote") {
+                return (
+                  <blockquote
+                    key={block.id || index}
+                    className="my-6 rounded-xl border border-line border-s-4 border-s-accent bg-sunken/60 px-4 py-3.5 sm:px-6 sm:py-4"
+                  >
+                    <p className="!mb-0 italic">
+                      {renderHighlightedText(block.text, currentTtsIdx)}
+                    </p>
+                    {block.speaker && (
+                      <footer className="mt-2 font-sans text-xs font-medium text-accent">
+                        — {block.speaker}
+                      </footer>
+                    )}
+                  </blockquote>
+                );
+              }
+
+              if (block.type === "poem") {
+                const joinedPoem = block.lines.join("\n");
+                return (
+                  <div
+                    key={block.id || index}
+                    className="my-7 rounded-xl border border-accent/25 bg-accent/[0.04] px-4 py-5 sm:px-8 sm:py-6 text-center"
+                  >
+                    {block.title && (
+                      <p className="!mb-3 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+                        {block.title}
+                      </p>
+                    )}
+                    <div className="whitespace-pre-line font-serif leading-[1.85]">
+                      {renderHighlightedText(joinedPoem, currentTtsIdx)}
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <p key={block.id || index}>
+                  {renderHighlightedText(block.text, currentTtsIdx)}
+                </p>
+              );
+            });
+          })()}
         </div>
       )}
 

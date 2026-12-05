@@ -1,5 +1,42 @@
 export type NovelEdition = "en" | "zh" | "ar";
 
+export type StaffRole = "admin" | "moderator" | "translator" | "artist";
+
+export type ChapterBlock =
+  | { id: string; type: "paragraph"; text: string }
+  | { id: string; type: "poem"; title?: string; lines: string[] }
+  | { id: string; type: "quote"; speaker?: string; text: string }
+  | {
+      id: string;
+      type: "image";
+      url: string;
+      alt: string;
+      caption?: string;
+      width?: number;
+      height?: number;
+    };
+
+export interface ChapterPayload {
+  title: string;
+  blocks: ChapterBlock[];
+  source: "base" | "override";
+  version: number;
+  updatedBy?: string | null;
+  updatedAt?: string | null;
+}
+
+export interface ChapterRevisionRecord {
+  id: string;
+  edition: NovelEdition;
+  chapter_id: number;
+  version: number;
+  title: string;
+  blocks: ChapterBlock[];
+  editor_username: string | null;
+  note: string | null;
+  created_at: string;
+}
+
 export interface ChapterMetadata {
   id: number;
   number: number;

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { ChapterMetadata, NovelEdition, ReaderSettings } from "@/types/novel";
+import { ChapterMetadata, NovelEdition, ReaderSettings, StaffRole } from "@/types/novel";
 import {
   ChevronLeft,
   ChevronRight,
@@ -10,6 +10,7 @@ import {
   SlidersHorizontal,
   Bookmark,
   Volume2,
+  Pencil,
 } from "lucide-react";
 import { UserNav } from "@/components/auth/UserNav";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -31,6 +32,9 @@ interface ChapterNavigationProps {
   onToggleTts?: () => void;
   isTtsActive?: boolean;
   ttsAvailable?: boolean;
+  staffRole?: StaffRole | null;
+  isEditing?: boolean;
+  onToggleEdit?: () => void;
 }
 
 export function ChapterNavigation({
@@ -49,6 +53,9 @@ export function ChapterNavigation({
   onToggleTts,
   isTtsActive = false,
   ttsAvailable = false,
+  staffRole = null,
+  isEditing = false,
+  onToggleEdit,
 }: ChapterNavigationProps) {
   // Mobile: hide header while scrolling down, reveal on scroll up (rAF-throttled).
   const [hidden, setHidden] = useState(false);
@@ -243,6 +250,24 @@ export function ChapterNavigation({
           >
             <ChevronRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           </button>
+
+          {/* Editorial Edit Button (Staff Only) */}
+          {staffRole && onToggleEdit && (
+            <button
+              type="button"
+              onClick={onToggleEdit}
+              aria-label={isEditing ? "Exit chapter editor" : "Edit chapter content"}
+              aria-pressed={isEditing}
+              title={`Edit chapter (${staffRole})`}
+              className={`icon-btn rounded-full h-11 w-11 sm:h-9 sm:w-9 transition-colors ${
+                isEditing
+                  ? "text-accent bg-accent/15 border border-accent/35"
+                  : ""
+              }`}
+            >
+              <Pencil className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            </button>
+          )}
 
           {/* Read Aloud (Paradee TTS) */}
           {ttsAvailable && onToggleTts && (

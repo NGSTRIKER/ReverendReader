@@ -3,6 +3,8 @@ import fs from "fs";
 import path from "path";
 import { ManifestData, NovelEdition } from "@/types/novel";
 import { EDITION_ASSET_MAP, parseNovelEdition } from "@/lib/editions";
+import { textToParagraphBlocks } from "@/lib/chapterBlocks";
+import { getCachedChapterOverride, readBaseChapterText } from "@/lib/chapterOverrides";
 
 const manifestCache: Partial<Record<NovelEdition, { data: ManifestData; cachedAt: number }>> = {};
 const novelSizeCache: Partial<Record<NovelEdition, { size: number; cachedAt: number }>> = {};
@@ -116,6 +118,7 @@ export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const idParam = searchParams.get("id");
   const edition = parseNovelEdition(searchParams.get("edition") || searchParams.get("lang"));
+  const format = searchParams.get("format");
 
   if (!idParam) {
     return NextResponse.json({ error: "Missing chapter ID" }, { status: 400 });
@@ -134,6 +137,50 @@ export async function GET(request: NextRequest) {
   const chapter = manifest.chapters.find((c) => c.id === chapterId);
   if (!chapter) {
     return NextResponse.json({ error: "Chapter not found" }, { status: 404 });
+  }
+
+  if (format === "json") {
+    const override = await getCachedChapterOverride(edition, chapterId);
+    if (override) {
+      return NextResponse.json(
+        {
+          title: override.title,
+          blocks: override.blocks,
+          source: "override",
+          version: override.version,
+          updatedBy: override.updated_by_username,
+          updatedAt: override.updated_at,
+        },
+        {
+          status: 200,
+          headers: {
+            "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+          },
+        }
+      );
+    }
+
+    const baseText = readBaseChapterText(chapter, edition);
+    if (baseText === null) {
+      return NextResponse.json({ error: "Novel asset not found" }, { status: 500 });
+    }
+
+    return NextResponse.json(
+      {
+        title: chapter.title,
+        blocks: textToParagraphBlocks(baseText),
+        source: "base",
+        version: 0,
+        updatedBy: null,
+        updatedAt: null,
+      },
+      {
+        status: 200,
+        headers: {
+          "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+        },
+      }
+    );
   }
 
   const novelFileName = EDITION_ASSET_MAP[edition].novelFile;

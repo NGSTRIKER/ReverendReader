@@ -2,11 +2,13 @@ import fs from "fs";
 import path from "path";
 import { Metadata } from "next";
 import { cookies } from "next/headers";
-import { ManifestData, ChapterMetadata, NovelEdition } from "@/types/novel";
+import { ManifestData, ChapterPayload, NovelEdition, StaffRole } from "@/types/novel";
 import { EDITION_ASSET_MAP, parseNovelEdition } from "@/lib/editions";
 import { ReaderInterface, InitialChapterInfo } from "@/components/reader/ReaderInterface";
 import { resolveSettingsFromCookies } from "@/lib/storage";
-import { cleanChapterContent } from "@/lib/chapterFetcher";
+import { textToParagraphBlocks } from "@/lib/chapterBlocks";
+import { getCachedChapterOverride, readBaseChapterText } from "@/lib/chapterOverrides";
+import { getStaffRoleForUser } from "@/lib/editorialAuth";
 import { createClient } from "@/lib/supabase/server";
 import { SEO_KEYWORDS } from "@/lib/seo";
 
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Read Reverend Insanity (RI) Online Free — Chapter Reader",
     description:
-      "Ad-free chapter reader for all 2,334 chapters of Reverend Insanity (Gu Zhenren / 蛊真人) in English, Chinese raw, and Arabic (Vol. 3).",
+      "Ad-free chapter reader for Reverend Insanity (Gu Zhenren / 蛊真人) in English, Chinese raw (2,334 chapters), and Arabic (466 chapters).",
     url: "/read",
     type: "book",
     images: ["/opengraph-image"],
@@ -43,37 +45,6 @@ function getServerManifest(edition: NovelEdition = "en"): ManifestData {
   const parsed = JSON.parse(raw) as ManifestData;
   cachedServerManifests[edition] = parsed;
   return parsed;
-}
-
-/**
- * Reads initial chapter byte slice directly on server in ~0.5ms.
- * Guarantees zero loading skeleton on initial page load and 100 SEO indexability.
- */
-function getServerChapterContent(
-  chapter: ChapterMetadata,
-  edition: NovelEdition = "en"
-): string | null {
-  if (!Number.isInteger(chapter.startByte) || chapter.startByte < 0 || !Number.isInteger(chapter.length) || chapter.length <= 0 || chapter.length > 2_000_000) {
-    return null;
-  }
-  const fileName = EDITION_ASSET_MAP[edition].novelFile;
-  const novelPath = path.join(process.cwd(), "public", fileName);
-  let fd: number | null = null;
-  try {
-    fd = fs.openSync(novelPath, "r");
-    const len = chapter.length;
-    const buf = Buffer.alloc(len);
-    const bytesRead = fs.readSync(fd, buf, 0, len, chapter.startByte);
-    return cleanChapterContent(buf.subarray(0, bytesRead).toString("utf-8"));
-  } catch {
-    return null;
-  } finally {
-    if (fd !== null) {
-      try {
-        fs.closeSync(fd);
-      } catch {}
-    }
-  }
 }
 
 interface ReadPageProps {
@@ -99,6 +70,7 @@ export default async function ReadPage({ searchParams }: ReadPageProps) {
   let initialScroll: number | undefined;
   let initialVersion: number | undefined;
   let initialUserId: string | undefined;
+  let initialStaffRole: StaffRole | null = null;
   let cloudChapterId: number | undefined;
   let cloudScroll: number | undefined;
 
@@ -120,11 +92,15 @@ export default async function ReadPage({ searchParams }: ReadPageProps) {
 
     if (user) {
       initialUserId = user.id;
-      const { data: progress, error } = await supabase
-        .from("reading_progress")
-        .select("*")
-        .eq("user_id", user.id)
-        .maybeSingle();
+      const [{ data: progress, error }, resolvedRole] = await Promise.all([
+        supabase
+          .from("reading_progress")
+          .select("*")
+          .eq("user_id", user.id)
+          .maybeSingle(),
+        getStaffRoleForUser(supabase, user),
+      ]);
+      initialStaffRole = resolvedRole;
 
       if (!error) {
         initialVersion = progress?.version ?? 0;
@@ -172,8 +148,32 @@ export default async function ReadPage({ searchParams }: ReadPageProps) {
     wordCount: chapterMeta.wordCount,
   };
 
-  // Pre-render chapter text directly on server (eliminates spinner, maximizes LCP, 100 SEO)
-  const initialContent = getServerChapterContent(chapterMeta, initialEdition);
+  // Pre-render chapter blocks directly on server (Supabase override if present, else static byte slice)
+  const override = await getCachedChapterOverride(initialEdition, chapterMeta.id);
+  let initialPayload: ChapterPayload | null = null;
+  if (override) {
+    initialChapter.title = override.title;
+    initialPayload = {
+      title: override.title,
+      blocks: override.blocks,
+      source: "override",
+      version: override.version,
+      updatedBy: override.updated_by_username,
+      updatedAt: override.updated_at,
+    };
+  } else {
+    const baseText = readBaseChapterText(chapterMeta, initialEdition);
+    if (baseText !== null) {
+      initialPayload = {
+        title: chapterMeta.title,
+        blocks: textToParagraphBlocks(baseText),
+        source: "base",
+        version: 0,
+        updatedBy: null,
+        updatedAt: null,
+      };
+    }
+  }
 
   // Read and sanitize saved typography settings from server-side cookies
   const { settings: rawSettings, hasLoaded } = resolveSettingsFromCookies(
@@ -189,11 +189,12 @@ export default async function ReadPage({ searchParams }: ReadPageProps) {
       initialEdition={initialEdition}
       initialChapter={initialChapter}
       totalChapters={manifest.totalChapters}
-      initialContent={initialContent}
+      initialPayload={initialPayload}
       initialSettings={initialSettings}
       initialScroll={initialScroll}
       initialVersion={initialVersion}
       initialUserId={initialUserId}
+      initialStaffRole={initialStaffRole}
       initialTocOpen={initialTocOpen}
     />
   );
