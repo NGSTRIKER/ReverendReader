@@ -3,7 +3,7 @@ import { StaffRole } from "@/types/novel";
 
 export function normalizeDiscordUsername(raw?: string | null): string {
   if (!raw) return "";
-  return raw.trim().replace(/^@+/, "").toLowerCase();
+  return raw.trim().replace(/^@+/, "").replace(/#0$/, "").toLowerCase();
 }
 
 export function extractUserDiscordUsername(
@@ -13,10 +13,12 @@ export function extractUserDiscordUsername(
   if (!user) return "";
   const meta = user.user_metadata || {};
   const candidates = [
-    profileUsername,
     typeof meta.preferred_username === "string" ? meta.preferred_username : null,
     typeof meta.user_name === "string" ? meta.user_name : null,
+    typeof meta.full_name === "string" ? meta.full_name : null,
+    typeof meta.name === "string" ? meta.name : null,
     typeof meta.custom_claims?.username === "string" ? meta.custom_claims.username : null,
+    profileUsername,
   ];
   for (const c of candidates) {
     const normalized = normalizeDiscordUsername(c);
