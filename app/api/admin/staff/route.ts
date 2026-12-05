@@ -4,6 +4,7 @@ import {
   extractUserDiscordUsername,
   getStaffRoleForUser,
   isEnvBootstrapAdmin,
+  isJsonContentType,
   normalizeDiscordUsername,
   verifySameOrigin,
 } from "@/lib/editorialAuth";
@@ -65,6 +66,9 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   if (!verifySameOrigin(request)) {
     return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
+  }
+  if (!isJsonContentType(request)) {
+    return NextResponse.json({ error: "Content-Type must be application/json." }, { status: 415 });
   }
   const auth = await ensureAdminAccess();
   if ("error" in auth) return auth.error;

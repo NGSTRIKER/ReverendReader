@@ -22,7 +22,6 @@ export function extractUserDiscordUsername(
   const candidates = [
     typeof idData.preferred_username === "string" ? idData.preferred_username : null,
     typeof idData.user_name === "string" ? idData.user_name : null,
-    typeof idData.full_name === "string" ? idData.full_name : null,
     typeof idData.name === "string" ? idData.name : null,
     profileUsername,
   ];
@@ -75,21 +74,45 @@ export async function getStaffRoleForUser(
 
 /**
  * Validates that state-changing requests originate from an allowed same-origin host (CSRF guard).
+ * Fails closed when neither Origin nor Referer is present or when Sec-Fetch-Site is not same-origin.
  */
 export function verifySameOrigin(request: NextRequest): boolean {
   const fetchSite = request.headers.get("sec-fetch-site")?.toLowerCase();
-  if (fetchSite === "cross-site") return false;
-
-  const origin = request.headers.get("origin");
-  if (!origin) return true;
+  if (fetchSite && fetchSite !== "same-origin") return false;
 
   const safeBase = getSafeBaseOrigin(
     request.url,
     request.headers.get("x-forwarded-host")
   );
+  let safeOrigin: string;
   try {
-    return new URL(origin).origin.toLowerCase() === new URL(safeBase).origin.toLowerCase();
+    safeOrigin = new URL(safeBase).origin.toLowerCase();
   } catch {
     return false;
   }
+
+  const origin = request.headers.get("origin");
+  if (origin) {
+    try {
+      return new URL(origin).origin.toLowerCase() === safeOrigin;
+    } catch {
+      return false;
+    }
+  }
+
+  const referer = request.headers.get("referer");
+  if (referer) {
+    try {
+      return new URL(referer).origin.toLowerCase() === safeOrigin;
+    } catch {
+      return false;
+    }
+  }
+
+  return false;
+}
+
+export function isJsonContentType(request: NextRequest): boolean {
+  const ct = request.headers.get("content-type")?.toLowerCase() || "";
+  return ct === "application/json" || ct.startsWith("application/json;");
 }

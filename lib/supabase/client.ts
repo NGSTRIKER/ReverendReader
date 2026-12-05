@@ -6,5 +6,9 @@ import { getSupabaseEnv } from "./config";
  */
 export function createClient() {
   const { url, key } = getSupabaseEnv();
-  return createBrowserClient(url, key);
+  return createBrowserClient(url, key, {
+    cookieOptions: {
+      secure: process.env.NODE_ENV === "production",
+    },
+  });
 }

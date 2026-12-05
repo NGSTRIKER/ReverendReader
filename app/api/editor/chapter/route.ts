@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { EDITION_ASSET_MAP, parseNovelEdition } from "@/lib/editions";
 import { sanitizeChapterBlocks, textToParagraphBlocks } from "@/lib/chapterBlocks";
 import { getCachedChapterOverride, getChapterCacheTag, readBaseChapterText } from "@/lib/chapterOverrides";
-import { getStaffRoleForUser, verifySameOrigin } from "@/lib/editorialAuth";
+import { getStaffRoleForUser, isJsonContentType, verifySameOrigin } from "@/lib/editorialAuth";
 import { ChapterBlock, ManifestData, NovelEdition } from "@/types/novel";
 
 async function loadExistingChapterState(edition: NovelEdition, chapterId: number): Promise<{ title: string; blocks: ChapterBlock[] }> {
@@ -64,6 +64,9 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   if (!verifySameOrigin(request)) {
     return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
+  }
+  if (!isJsonContentType(request)) {
+    return NextResponse.json({ error: "Content-Type must be application/json." }, { status: 415 });
   }
   const supabase = await createClient();
   const {

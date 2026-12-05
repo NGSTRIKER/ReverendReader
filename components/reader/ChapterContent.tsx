@@ -7,7 +7,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { ChapterBlock, ChapterMetadata, NovelEdition, ReaderSettings } from "@/types/novel";
-import { textToParagraphBlocks } from "@/lib/chapterBlocks";
+import { isTrustedChapterImageUrl, textToParagraphBlocks } from "@/lib/chapterBlocks";
 import { getReaderFontClass } from "@/lib/storage";
 import type { ActiveSentenceHighlight, ActiveWordHighlight } from "@/lib/tts/useParadeeTts";
 import { ChevronLeft, ChevronRight, AlertCircle, RefreshCw } from "lucide-react";
@@ -318,6 +318,7 @@ export const ChapterContent = React.memo(function ChapterContent({
 
             return resolvedBlocks.map((block, index) => {
               if (block.type === "image") {
+                if (!isTrustedChapterImageUrl(block.url)) return null;
                 return (
                   <figure
                     key={block.id || index}

@@ -4,7 +4,10 @@ import path from "path";
 import { ManifestData, NovelEdition } from "@/types/novel";
 import { EDITION_ASSET_MAP, parseNovelEdition } from "@/lib/editions";
 import { textToParagraphBlocks } from "@/lib/chapterBlocks";
-import { getCachedChapterOverride, readBaseChapterText } from "@/lib/chapterOverrides";
+import {
+  getCachedChapterOverrideResult,
+  readBaseChapterText,
+} from "@/lib/chapterOverrides";
 
 const manifestCache: Partial<Record<NovelEdition, { data: ManifestData; cachedAt: number }>> = {};
 const novelSizeCache: Partial<Record<NovelEdition, { size: number; cachedAt: number }>> = {};
@@ -40,20 +43,9 @@ function isRateLimited(ip: string): boolean {
   const record = ipRequestCounts.get(ip);
   if (!record || now > record.resetAt) {
     if (!record && ipRequestCounts.size >= MAX_TRACKED_IPS) {
-      // Drop expired entries first; if still full, evict the earliest expiry.
-      for (const [key, value] of ipRequestCounts) {
-        if (now > value.resetAt) ipRequestCounts.delete(key);
-      }
-      if (ipRequestCounts.size >= MAX_TRACKED_IPS) {
-        let oldestKey: string | null = null;
-        let oldestExpiry = Infinity;
-        for (const [key, value] of ipRequestCounts) {
-          if (value.resetAt < oldestExpiry) {
-            oldestKey = key;
-            oldestExpiry = value.resetAt;
-          }
-        }
-        if (oldestKey) ipRequestCounts.delete(oldestKey);
+      const oldestKey = ipRequestCounts.keys().next().value;
+      if (oldestKey !== undefined) {
+        ipRequestCounts.delete(oldestKey);
       }
     }
     ipRequestCounts.set(ip, { count: 1, resetAt: now + windowMs });
@@ -97,10 +89,11 @@ function getManifest(edition: NovelEdition = "en"): ManifestData | null {
 }
 
 export async function GET(request: NextRequest) {
-  // Rate limiting check
+  // Rate limiting check (prefer edge-set IP headers over client-spoofable x-real-ip)
   const clientIp =
-    request.headers.get("x-real-ip")?.trim() ||
+    request.headers.get("x-vercel-forwarded-for")?.split(",").at(-1)?.trim() ||
     request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() ||
+    request.headers.get("x-real-ip")?.trim() ||
     "unknown-ip";
 
   if (isRateLimited(clientIp)) {
@@ -140,7 +133,10 @@ export async function GET(request: NextRequest) {
   }
 
   if (format === "json") {
-    const override = await getCachedChapterOverride(edition, chapterId);
+    const { override, error: overrideError } = await getCachedChapterOverrideResult(
+      edition,
+      chapterId
+    );
     if (override) {
       return NextResponse.json(
         {
@@ -177,7 +173,9 @@ export async function GET(request: NextRequest) {
       {
         status: 200,
         headers: {
-          "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+          "Cache-Control": overrideError
+            ? "no-store"
+            : "public, s-maxage=60, stale-while-revalidate=300",
         },
       }
     );

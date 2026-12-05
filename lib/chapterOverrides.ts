@@ -28,44 +28,58 @@ async function fetchOverrideFromSupabase(
   const env = getOptionalSupabaseEnv();
   if (!env) return null;
 
-  try {
-    const client = createSupabaseJsClient(env.url, env.key, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
-    const { data, error } = await client
-      .from("chapter_overrides")
-      .select("edition, chapter_id, title, blocks, version, updated_by_username, updated_at")
-      .eq("edition", edition)
-      .eq("chapter_id", chapterId)
-      .maybeSingle();
+  const client = createSupabaseJsClient(env.url, env.key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { data, error } = await client
+    .from("chapter_overrides")
+    .select("edition, chapter_id, title, blocks, version, updated_by_username, updated_at")
+    .eq("edition", edition)
+    .eq("chapter_id", chapterId)
+    .maybeSingle();
 
-    if (error || !data || !Array.isArray(data.blocks)) {
-      return null;
-    }
+  if (error) {
+    // Throw so unstable_cache does not negative-cache transient Supabase errors
+    throw new Error(`Supabase override fetch failed: ${error.message}`);
+  }
 
-    return data as ChapterOverrideRecord;
-  } catch {
+  if (!data || !Array.isArray(data.blocks)) {
     return null;
   }
+
+  return data as ChapterOverrideRecord;
 }
 
 /**
  * Fetches an edited chapter override with Next.js tag-based caching.
  * Call `revalidateTag(getChapterCacheTag(edition, chapterId))` after saving edits.
  */
-export function getCachedChapterOverride(
+export async function getCachedChapterOverrideResult(
+  edition: NovelEdition,
+  chapterId: number
+): Promise<{ override: ChapterOverrideRecord | null; error: boolean }> {
+  try {
+    const cachedFn = unstable_cache(
+      async () => fetchOverrideFromSupabase(edition, chapterId),
+      [`chapter-override-${edition}-${chapterId}`],
+      {
+        tags: [getChapterCacheTag(edition, chapterId), "chapter-overrides"],
+        revalidate: 3600,
+      }
+    );
+    const override = await cachedFn();
+    return { override, error: false };
+  } catch {
+    return { override: null, error: true };
+  }
+}
+
+export async function getCachedChapterOverride(
   edition: NovelEdition,
   chapterId: number
 ): Promise<ChapterOverrideRecord | null> {
-  const cachedFn = unstable_cache(
-    async () => fetchOverrideFromSupabase(edition, chapterId),
-    [`chapter-override-${edition}-${chapterId}`],
-    {
-      tags: [getChapterCacheTag(edition, chapterId), "chapter-overrides"],
-      revalidate: 3600,
-    }
-  );
-  return cachedFn();
+  const { override } = await getCachedChapterOverrideResult(edition, chapterId);
+  return override;
 }
 
 /**

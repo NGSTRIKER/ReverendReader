@@ -65,24 +65,45 @@ export function blocksToPlainParagraphs(blocks: ChapterBlock[]): string[] {
   return result;
 }
 
+const ALLOWED_IMAGE_EXT_RE = /\.(webp|png|jpe?g|gif)$/i;
+
 /**
  * Validates and sanitizes an image URL to allow only trusted HTTPS Supabase Storage
- * URLs or same-origin /images/ paths.
+ * URLs (pinned to the configured Supabase host) or normalized /images/ paths.
  */
 export function isTrustedChapterImageUrl(rawUrl: string): boolean {
   const trimmed = rawUrl.trim();
-  if (!trimmed) return false;
-  if (trimmed.startsWith("/images/")) return true;
+  if (!trimmed || trimmed.includes("..") || trimmed.includes("\\")) return false;
+
+  if (trimmed.startsWith("/images/")) {
+    if (trimmed.includes("?") || trimmed.includes("#")) return false;
+    try {
+      const parsedLocal = new URL(trimmed, "https://safe.invalid");
+      return (
+        parsedLocal.origin === "https://safe.invalid" &&
+        parsedLocal.pathname.startsWith("/images/") &&
+        !parsedLocal.pathname.includes("..") &&
+        ALLOWED_IMAGE_EXT_RE.test(parsedLocal.pathname)
+      );
+    } catch {
+      return false;
+    }
+  }
+
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol !== "https:") return false;
+    if (parsed.search || parsed.hash) return false;
     const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL
       ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname
       : null;
-    if (supabaseHost && parsed.hostname === supabaseHost) {
-      return parsed.pathname.includes("/storage/v1/object/public/chapter-art/");
+    if (!supabaseHost || parsed.hostname !== supabaseHost) {
+      return false;
     }
-    return parsed.hostname.endsWith(".supabase.co") && parsed.pathname.includes("/storage/v1/object/public/chapter-art/");
+    return (
+      parsed.pathname.startsWith("/storage/v1/object/public/chapter-art/") &&
+      ALLOWED_IMAGE_EXT_RE.test(parsed.pathname)
+    );
   } catch {
     return false;
   }
